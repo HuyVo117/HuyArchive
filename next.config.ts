@@ -4,7 +4,7 @@ const sections = ["about", "projects", "skills", "timeline", "lab", "blog", "gam
 
 const config: NextConfig = {
   poweredByHeader: false,
-  images: { qualities: [90] },
+  images: { qualities: [90], imageSizes: [32, 48, 64, 96, 128, 256, 340, 384, 440] },
   experimental: { globalNotFound: true },
   turbopack: { root: process.cwd() },
   async redirects() {

@@ -1,0 +1,33 @@
+/* No default opacity/hidden class: WAAPI reveal is optional. */
+.experience-scope { min-width: 0; container-type: inline-size; }
+/* Enlarged text can outgrow rem-sized two-column portraits on a wide viewport. */
+@media (min-width: 75rem) {
+  @container (max-width: 60rem) {
+    .hero, .dossier-overview, .dossier-personal, .about-grid, .lab-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero .identity, .dossier-overview .identity { width: min(27.5rem, 100%); justify-self: start; }
+  }
+}
+.catalog-card:focus-within .catalog-title a, .case:focus-within .case-title a { text-decoration: underline; text-underline-offset: .25em; }
+.catalog-card:focus-within .catalog-arrow { color: var(--text); }
+.button:focus-visible, .socials a:focus-visible { text-decoration: underline; text-underline-offset: .3em; }
+.desktop-nav a { position: relative; }
+.desktop-nav a[aria-current]::after { content: ''; position: absolute; bottom: .25rem; left: 0; height: 2px; width: 1rem; background: var(--red); }
+.desktop-nav a[aria-current], .mobile-nav a[aria-current] { text-decoration: underline; text-underline-offset: .4em; }
+.mobile-menu[open] { animation: archive-menu-in 200ms var(--ease-out); }
+.copy-email[data-state="copied"] .copy-status, .copy-email[data-state="copied"] button>span { animation: archive-feedback 120ms ease-out; }
+.locale a[aria-current="page"]::after, .desktop-nav a[aria-current]::after { animation: archive-feedback 120ms ease-out; }
+@keyframes archive-menu-in { from { opacity: .94; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes archive-feedback { from { opacity: .94; } to { opacity: 1; } }
+/* Native close/Escape is immediate so focus and inert are never delayed. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .catalog-card { transition: none; }
+  .catalog-arrow, .button>span, .socials a>span { display: inline-block; transition: transform 160ms var(--ease-out); }
+  .catalog-card:hover .catalog-arrow, .catalog-card:focus-within .catalog-arrow { transform: translateX(.25rem); }
+  .button:hover>span, .socials a:hover>span { transform: translateX(.25rem); }
+}
+@media (hover: none) { .button:active, .case:active, .catalog-card:active { background: var(--raised); } }
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu[open], .copy-email .copy-status, .copy-email button>span, .locale a::after, .desktop-nav a::after { animation: none; }
+  .catalog-arrow, .button>span, .socials a>span { transform: none !important; transition: none !important; }
+}
+html[data-motion="disabled"] *, html[data-motion="disabled"] *::before, html[data-motion="disabled"] *::after { animation: none !important; transition: none !important; }

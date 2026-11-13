@@ -18,5 +18,5 @@ export function CopyEmailButton({ email, labels }: { email: string; labels: { co
     setState(result);
     if (result === "copied") timer.current = setTimeout(() => setState("idle"), 3000);
   }
-  return <div className="copy-email"><button type="button" className="button secondary copy-email-button" onClick={copy} aria-disabled={state === "busy"} aria-busy={state === "busy"}>{state === "busy" ? labels.copying : labels.copy}<span aria-hidden="true">⧉</span></button><p role="status" aria-live="polite" aria-atomic="true" className="copy-status">{state === "copied" ? labels.copied : state === "manual" ? labels.copyError : ""}</p><noscript><style>{".copy-email-button{display:none!important}"}</style><p>{labels.nojs}</p></noscript></div>;
+  return <div className="copy-email" data-state={state}><button type="button" className="button secondary copy-email-button" onClick={copy} aria-disabled={state === "busy"} aria-busy={state === "busy"}>{state === "busy" ? labels.copying : labels.copy}<span aria-hidden="true">{state === "copied" ? "✓" : "⧉"}</span></button><p role="status" aria-live="polite" aria-atomic="true" className="copy-status">{state === "copied" ? labels.copied : state === "manual" ? labels.copyError : ""}</p><noscript><style>{".copy-email-button{display:none!important}"}</style><p>{labels.nojs}</p></noscript></div>;
 }

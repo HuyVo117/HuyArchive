@@ -13,5 +13,5 @@ export function getNavigation(locale: Locale, labels: Dictionary["nav"], home: b
 export function Navigation({ items, label, className = "", currentKey, onNavigate }: {
   items: readonly NavigationItem[]; label: string; className?: string; currentKey?: string; onNavigate?: () => void;
 }) {
-  return <nav aria-label={label} className={className}>{items.map((item) => <a key={item.key} href={item.href} aria-current={currentKey === item.key ? "page" : undefined} onClick={onNavigate}>{item.label}</a>)}</nav>;
+  return <nav aria-label={label} className={className}>{items.map((item) => <a key={item.key} href={item.href} aria-current={currentKey === item.key ? "page" : item.key === "about" && ["skills", "timeline"].includes(currentKey ?? "") ? "location" : undefined} onClick={onNavigate}>{item.label}</a>)}</nav>;
 }

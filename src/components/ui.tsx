@@ -17,7 +17,7 @@ export function Section({ id, label, title, emphasis, stackTitle = false, descri
   id: string; label: string; title: string; emphasis?: string; stackTitle?: boolean; description?: string; children: ReactNode; className?: string;
 }) {
   return <section id={id} aria-labelledby={`${id}-title`} tabIndex={-1} className={`section wrap ${className}`}>
-    <div className="section-heading"><MetaLabel marker>{label}</MetaLabel><h2 id={`${id}-title`}>{title}{emphasis && <>{stackTitle ? <br /> : " "}<em>{emphasis}</em></>}</h2>{description && <p>{description}</p>}</div>
+    <div className="section-heading" data-reveal="section"><MetaLabel marker>{label}</MetaLabel><h2 id={`${id}-title`}>{title}{emphasis && <>{stackTitle ? <br /> : " "}<em>{emphasis}</em></>}</h2>{description && <p>{description}</p>}</div>
     {children}
   </section>;
 }

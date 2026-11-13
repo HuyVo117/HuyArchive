@@ -4,6 +4,7 @@
 @import "./approved-layout.css";
 @import "./projects.css";
 @import "./identity.css";
+@import "./motion.css";
 
 @theme inline {
   --color-archive-bg: var(--bg);
