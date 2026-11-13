@@ -1,4 +1,4 @@
-import { createSectionPage, createSectionMetadata } from "@/lib/section-page";
+import { createPersonalPage, createPersonalMetadata } from "@/lib/personal-page";
 
-export const generateMetadata = createSectionMetadata("timeline");
-export default createSectionPage("timeline");
+export const generateMetadata = createPersonalMetadata("timeline");
+export default createPersonalPage("timeline");

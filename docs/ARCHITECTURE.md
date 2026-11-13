@@ -53,3 +53,9 @@ Không analytics, cookies theo dõi, liên hệ backend, tài khoản, GitHub li
 - [Tailwind PostCSS](https://tailwindcss.com/docs/installation/using-postcss).
 
 Các quyết định khác M0: TASK01 hiện cho phép scaffold/install; URL `/blog` thay ý tưởng `/journal`, route gaming/gallery/skills/timeline riêng; route shells được phép tồn tại nhưng noindex; không dựng phòng3D dù00B có concept panel. Giữ nguyên tài liệu thiết kế như baseline lịch sử và ghi khác biệt tại đây.
+
+## Cập nhật Task02B
+
+Bốn route identity dùng personal-page.tsx và server shell PersonalPages.tsx, thay các nhánh section shell M1. Content nằm identity.ts (VI/EN, skill references); profile/social vẫn ở profile.ts. Skill evidence resolve nguồn từ project records02A; timeline derive commit timestamp, không suy ra employment/release. Đã bỏ skills starter và timeline rỗng khỏi profile.ts. CopyEmailButton là client island mới, chỉ nhận email và năm nhãn UI, không serialize toàn bộ dictionary. Clipboard chỉ chạy theo thao tác người dùng; unavailable/denied có manual fallback và email luôn chọn được. Giữ focus trong trạng thái busy bằng aria-disabled và guard thao tác lặp.
+
+Sitemap/metadata mở rộng bốn identity pages cho VI/EN khi có SITE_URL; preview không origin vẫn noindex. CSS identity scope riêng; PortraitFrame thêm prop optional chức danh song ngữ. Không dependency mới, fetch runtime, backend hoặc thay đổi Projects. Báo cáo/giới hạn tại M2_02B_REPORT.md; phần M1 ở trên là lịch sử kiến trúc, không trạng thái hiện tại.

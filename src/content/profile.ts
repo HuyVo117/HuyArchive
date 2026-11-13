@@ -1,4 +1,4 @@
-import type { Localized, TimelineEntry } from "./types.ts";
+import type { Localized } from "./types.ts";
 
 export const profile = {
   name: "Võ Nhật Huy",
@@ -19,19 +19,3 @@ export const interests: Localized<readonly string[]> = {
   vi: ["AI & Lập trình", "Gaming & Công nghệ", "Anime & Manga"],
   en: ["AI & Programming", "Gaming & Technology", "Anime & Manga"],
 };
-
-export const skills: Localized<readonly { name: string; evidence: string }[]> = {
-  vi: [
-    { name: "Flutter / Dart", evidence: "Wake Up · Merge Ball Game" },
-    { name: "Flame / Forge2D", evidence: "Merge Ball Game" },
-    { name: "Điều phối & tích hợp", evidence: "AI Waste Classification — theo README" },
-  ],
-  en: [
-    { name: "Flutter / Dart", evidence: "Wake Up · Merge Ball Game" },
-    { name: "Flame / Forge2D", evidence: "Merge Ball Game" },
-    { name: "Coordination & integration", evidence: "AI Waste Classification — per README" },
-  ],
-};
-
-// Empty until the owner supplies dated milestones. No inferred employment history.
-export const timeline: readonly TimelineEntry[] = [];

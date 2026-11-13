@@ -3,6 +3,7 @@
 @import "./tokens.css";
 @import "./approved-layout.css";
 @import "./projects.css";
+@import "./identity.css";
 
 @theme inline {
   --color-archive-bg: var(--bg);

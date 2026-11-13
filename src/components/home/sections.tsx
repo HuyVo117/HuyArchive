@@ -1,5 +1,6 @@
 import { getDictionary } from "@/content/dictionaries";
-import { profile, skills, interests } from "@/content/profile";
+import { profile, interests } from "@/content/profile";
+import { identityUI, ownerRole, skillRecords, resolveSkillEvidence } from "@/content/identity";
 import { getVisibleProjects } from "@/content/projects";
 import type { Locale } from "@/lib/i18n";
 import { localizedPath } from "@/lib/i18n";
@@ -14,7 +15,7 @@ export function Hero({ locale }: { locale: Locale }) {
     <div className="hero-copy"><MetaLabel marker>{t.hero.label}</MetaLabel><h1 id="identity-title">VÕ NHẬT<br />HUY<span className="period" aria-hidden="true">.</span></h1>
       <p className="roles">{profile.roles[0]} <span>/ {profile.roles[1]}</span></p><p className="intro">{t.hero.intro}</p>
       <div className="actions"><CTAButton href="#projects">{t.hero.explore}</CTAButton><CTAButton href="#contact" variant="secondary">{t.hero.contact}</CTAButton></div><SocialLinks label={t.common.socials} />
-    </div><PortraitFrame images={t.images} />
+    </div><PortraitFrame images={t.images} additionalRole={ownerRole[locale]} />
     <div className="hero-bottom" aria-hidden="true"><span className="sys">HUY // ARCHIVE</span><span className="sys">{t.hero.fields}</span><span className="sys">{t.hero.scroll} ↓</span></div>
   </section>;
 }
@@ -32,12 +33,12 @@ export function ProjectsPreview({ locale }: { locale: Locale }) {
 export function SkillsPreview({ locale, headingLevel = 3 }: { locale: Locale; headingLevel?: 2 | 3 }) {
   const t = getDictionary(locale);
   const Heading = headingLevel === 2 ? "h2" : "h3";
-  return <div className="skills" id="skills"><Heading className="eyebrow">{t.about.skills}</Heading>{skills[locale].map((skill) => <div className="skill-row" key={skill.name}><strong>{skill.name}</strong><span>{skill.evidence}</span></div>)}<p className="footnote">{t.about.skillsNote}</p></div>;
+  return <div className="skills" id="skills"><Heading className="eyebrow">{t.about.skills}</Heading>{skillRecords.filter((skill) => ["flutter", "drift", "flame"].includes(skill.id)).map((skill) => <div className="skill-row" key={skill.id}><strong>{skill.name}</strong><span>{[...new Set(skill.evidence.map((entry) => resolveSkillEvidence(entry).project.title))].join(" · ")}</span></div>)}<p className="footnote">{t.about.skillsNote}</p><div className="preview-links"><a className="text-link" href={localizedPath(locale, "skills")}>{identityUI[locale].allSkills}<span aria-hidden="true">↗</span></a></div></div>;
 }
 
 export function AboutContent({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
-  return <div className="about-grid"><div className="about-copy"><p className="about-lead">{t.about.lead}<br />{profile.roles.join(" / ")}.</p><p>{t.about.bio}</p><div className="appointment"><MetaLabel>{t.about.additional}</MetaLabel><p>{profile.additionalRole}</p></div></div><PortraitFrame images={t.images} outdoor /><SkillsPreview locale={locale} /></div>;
+  return <div className="about-grid"><div className="about-copy"><p className="about-lead">{t.about.lead}<br />{profile.roles.join(" / ")}.</p><p>{t.about.bio}</p><div className="appointment"><MetaLabel>{t.about.additional}</MetaLabel><p>{ownerRole[locale]}</p></div><div className="preview-links"><a className="text-link" href={localizedPath(locale, "about")}>{identityUI[locale].learnMore}<span aria-hidden="true">↗</span></a></div></div><PortraitFrame images={t.images} outdoor /><SkillsPreview locale={locale} /></div>;
 }
 
 export function AboutPreview({ locale }: { locale: Locale }) {
