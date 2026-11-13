@@ -1,10 +1,11 @@
 name: Deploy HUY // ARCHIVE to GitHub Pages
 
 on:
-  push:
-    branches:
-      - master
-      - main
+  # Lần phát hành đầu tiên: chỉ kích hoạt thủ công qua workflow_dispatch để kiểm soát an toàn tuyệt đối.
+  # Sau khi kiểm tra website hoạt động ổn định trên domain, có thể bỏ chú thích khối push bên dưới để kích hoạt tự động.
+  # push:
+  #   branches:
+  #     - master
   workflow_dispatch:
 
 permissions:
