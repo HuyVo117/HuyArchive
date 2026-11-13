@@ -2,6 +2,8 @@
 
 Portfolio Võ Nhật Huy — **Milestone 1 / Foundation Build**. Next.js App Router, TypeScript, Tailwind CSS. Thiết kế tham chiếu bản 00B trong `design/`; không triển khai production hoặc push GitHub trong milestone này.
 
+**Cập nhật Task 02A:** Projects VI/EN có bộ lọc và ba case study dựa trên code công khai, nguồn được ghim theo commit; xem `docs/M2_02A_REPORT.md` cho giới hạn xác minh, credit và screenshot còn thiếu. Không deploy hoặc push.
+
 ## Chạy cục bộ
 
 Yêu cầu Node.js22.18+ (đã kiểm tra trên22.23.2), npm10+. Tại thư mục dự án:
@@ -53,8 +55,8 @@ Tất cả route chính có prefix `/vi` hoặc `/en`:
 |---|---|
 | `/` | Homepage starter đầy đủ layout song ngữ |
 | `/about` | Bio/ảnh ngoài trời và skill evidence |
-| `/projects` | Ba project starter có credit, repo source |
-| `/projects/[slug]` | Shell cho `wake-up`, `ai-waste-classification`, `merge-ball-game`; chưa là case study đầy đủ |
+| `/projects` | Archive với featured cards, bộ lọc category/technology và empty state |
+| `/projects/[slug]` | Case study VI/EN cho `wake-up`, `ai-waste-classification`, `merge-ball-game`; dựa trên code, có mục chờ xác nhận |
 | `/skills` | Skill evidence starter |
 | `/timeline` | Empty state, chưa có mốc thật |
 | `/lab`, `/blog` | Empty states; không bài/demo giả |
@@ -68,10 +70,10 @@ Tất cả route chính có prefix `/vi` hoặc `/en`:
 ## Thêm nội dung
 
 - Sửa profile/social/skills/timeline ở `src/content/profile.ts`.
-- Project metadata và credit ở `src/content/projects.ts`; title/card không tự quảng bá một case study chưa hoàn thiện. `status: draft` bị loại khỏi public lookup.
+- Project records/credit ở `src/content/project-records.ts`; kiểu ở `project-types.ts`, runtime validation ở `project-schema.ts`, lookup/sort ở `projects.ts`. Validation chạy khi import/build. `status: draft` không resolve; case study `pending` không có detail route. Mỗi case ready cần năm section song ngữ, nguồn code ghim commit và các tham chiếu hợp lệ.
 - Dictionary homepage dùng cùng schema trong `src/content/dictionaries.ts`.
 - Blog/Lab ở `src/content/articles.ts`, kiểu `Article` trong `types.ts`. Chỉ `published` và có bản dịch locale mới resolve thành trang. Không thêm record mẫu vào production data.
-- M1 chỉ index homepage khi có origin thật. Khi bổ sung nội dung M2, cập nhật cả publication policy và sitemap theo bài đã duyệt.
+- Khi có origin thật, sitemap liệt kê homepage, Projects index và các case ready đã published. Article/draft/shell khác vẫn không được liệt kê. Preview local tiếp tục noindex.
 
 ## SEO / môi trường
 

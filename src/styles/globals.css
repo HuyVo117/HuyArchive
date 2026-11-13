@@ -2,6 +2,7 @@
 @import "./fonts.css";
 @import "./tokens.css";
 @import "./approved-layout.css";
+@import "./projects.css";
 
 @theme inline {
   --color-archive-bg: var(--bg);

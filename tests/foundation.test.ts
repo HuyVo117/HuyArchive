@@ -37,9 +37,9 @@ test("project lookup never substitutes an unknown slug with a real project", () 
   assert.equal(getProject("not-a-project"), undefined);
   const visible = getVisibleProjects();
   assert.equal(new Set(visible.map((entry) => entry.slug)).size, visible.length);
-  const team = visible.find((entry) => entry.kind === "team")!;
-  assert.equal(team.owner, "giabaoqh"); assert.equal(team.stackScope, "team");
-  for (const locale of ["vi", "en"] as const) assert.equal(team.translations[locale].credits?.length, 2);
+  const team = visible.find((entry) => entry.ownership.kind === "team")!;
+  assert.equal(team.ownership.repositoryOwner, "giabaoqh");
+  for (const locale of ["vi", "en"] as const) assert.equal(team.ownership.credits[locale].length, 2);
 });
 
 test("both dictionaries expose the same complete translation structure", () => {
