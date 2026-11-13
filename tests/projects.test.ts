@@ -6,8 +6,8 @@ import { filterProjects } from "../src/lib/project-filters.ts";
 import { localizedPath, switchLocalePath } from "../src/lib/i18n.ts";
 
 const copy = () => structuredClone(projects);
-test("the three public project records pass runtime schema and source validation", () => {
-  assert.equal(parseProjects(copy()).length, 3);
+test("all public project records pass runtime schema and source validation", () => {
+  assert.equal(parseProjects(copy()).length, 4);
   for (const project of projects) {
     assert.equal(project.snapshot.visibility, "public");
     assert.ok(project.sources.some((source) => source.kind === "code"));
@@ -46,9 +46,9 @@ test("screenshots require real source URLs and non-empty bilingual alt text", ()
 test("category and technology filters intersect, and support reset/empty results without mutating order", () => {
   const before = projects.map((entry) => entry.id);
   assert.equal(filterProjects(projects, { category: "ai", technology: "Flutter" }).length, 0);
-  assert.equal(filterProjects(projects, { category: "all", technology: "Flutter" }).length, 2);
+  assert.equal(filterProjects(projects, { category: "all", technology: "Flutter" }).length, 3);
   assert.deepEqual(filterProjects(projects, { category: "game", technology: "Dart" }).map((entry) => entry.slug), ["merge-ball-game"]);
-  assert.equal(filterProjects(projects, { category: "all", technology: "all" }).length, 3);
+  assert.equal(filterProjects(projects, { category: "all", technology: "all" }).length, 4);
   assert.deepEqual(projects.map((entry) => entry.id), before);
 });
 test("published ready case-study slugs resolve in VI/EN, unknown slugs never substitute content", () => {
@@ -63,8 +63,8 @@ test("draft projects and pending case studies cannot resolve to public detail ro
   const data = copy();
   data[0].status = "draft";
   data[1].caseStudy.status = "pending";
-  assert.equal(getVisibleProjects(data).length, 2);
+  assert.equal(getVisibleProjects(data).length, 3);
   assert.equal(getCaseStudyProject(data[0].slug, data), undefined);
   assert.equal(getCaseStudyProject(data[1].slug, data), undefined);
-  assert.deepEqual(getVisibleProjects([...data].reverse()).map((project) => project.displayOrder), [2, 3]);
+  assert.deepEqual(getVisibleProjects([...data].reverse()).map((project) => project.displayOrder), [2, 3, 4]);
 });

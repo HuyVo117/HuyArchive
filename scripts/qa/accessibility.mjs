@@ -4,7 +4,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {launchBrowser,origin,output} from './browser.mjs';
 const out=path.resolve(output);fs.mkdirSync(out,{recursive:true});const browser=await launchBrowser(),results=[],enlargement=[];
-const routes=['','projects','projects/wake-up','projects/ai-waste-classification','projects/merge-ball-game','about','skills','timeline','contact'];
+const routes=['','projects','projects/wake-up','projects/ai-waste-classification','projects/merge-ball-game','projects/gugugaga','about','skills','timeline','contact'];
 const rgb=s=>s?.match(/[\d.]+/g)?.slice(0,3).map(Number);
 const lum=c=>c.map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0);
 const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);

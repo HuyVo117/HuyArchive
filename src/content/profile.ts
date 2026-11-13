@@ -2,7 +2,7 @@ import type { Localized } from "./types.ts";
 
 export const profile = {
   name: "Võ Nhật Huy",
-  roles: ["Software Developer", "AI Engineer"],
+  roles: ["Project Lead", "Software Developer", "AI Engineer"],
   additionalRole: "Vice President at Thạch Bồ",
   email: "nhathuy1172005@gmail.com",
   portrait: "/images/portrait-original.jpg",

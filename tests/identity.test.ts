@@ -8,7 +8,7 @@ import { getVisibleProjects } from "../src/content/projects.ts";
 
 test("identity and social accounts use only owner-supplied contact values", () => {
   assert.equal(profile.name, "Võ Nhật Huy");
-  assert.deepEqual(profile.roles, ["Software Developer", "AI Engineer"]);
+  assert.deepEqual(profile.roles, ["Project Lead", "Software Developer", "AI Engineer"]);
   assert.equal(profile.email, "nhathuy1172005@gmail.com");
   assert.deepEqual(socialLinks, [
     { label: "GitHub", href: "https://github.com/HuyVo117" },
@@ -51,7 +51,7 @@ test("technology evidence resolves to public pinned sources, with team attributi
 
 test("timeline uses real commit timestamps, chronological order and explicit UTC+7 formatting", () => {
   const entries = getIdentityTimeline();
-  assert.equal(entries.length, 3);
+  assert.equal(entries.length, 4);
   for (const [index, entry] of entries.entries()) {
     assert.equal(entry.date, entry.project.snapshot.lastCommitAt);
     assert.equal(entry.source.kind, "revision");
