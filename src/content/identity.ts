@@ -3,7 +3,7 @@ import { getProject, getVisibleProjects } from "./projects.ts";
 
 export const personalPages = ["about", "skills", "timeline", "contact"] as const;
 export type PersonalPage = (typeof personalPages)[number];
-export const ownerRole: Localized<string> = { vi: "Phó Chủ tịch công ty TNHH Thạch Bồ", en: "Vice President at Thach Bo Co., Ltd." };
+export const ownerRole: Localized<string> = { vi: "Phó Chủ tịch công ty Thạch Bồ", en: "Vice President at Thạch Bồ" };
 export const identityBio: Localized<readonly string[]> = {
   vi: [
     "Tôi là Võ Nhật Huy, Project Lead, Software Developer và AI Engineer. Tôi tập trung vào việc nghiên cứu kiến trúc, lựa chọn công nghệ và dẫn dắt giải pháp kỹ thuật để hiện thực hóa các ý tưởng sản phẩm phức tạp.",

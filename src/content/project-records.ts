@@ -244,12 +244,12 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "Thách thức cốt lõi là sự khác biệt giữa cơ chế quản lý tác vụ nền của Android và iOS: Android yêu cầu quyền báo thức chính xác (exact alarm) và xử lý Doze Mode, trong khi iOS đòi hỏi tích hợp sâu với AlarmKit.",
-              "Định hướng kiến trúc cho phép module hóa các adapter nền tảng, tạo nền tảng vững chắc để tiếp tục mở rộng tương thích toàn diện cho hệ sinh thái Apple trong các giai đoạn tiếp theo."
+              "Thách thức cốt lõi là sự khác biệt giữa cơ chế quản lý tác vụ nền của Android và iOS: Android yêu cầu quyền báo thức chính xác (exact alarm) và xử lý Doze Mode (đã có implementation), trong khi iOS đòi hỏi tích hợp sâu với AlarmKit (hiện là platform gate scaffold).",
+              "Kiến trúc adapter độc lập giúp hệ thống có thể mở rộng hoàn thiện hỗ trợ iOS mà không ảnh hưởng đến phần lõi Android đã hoạt động ổn định."
             ],
             "en": [
-              "The central challenge lies in divergent mobile OS background paradigms: Android requires exact alarm permissions and Doze management, whereas iOS requires deep AlarmKit integration.",
-              "The decoupled platform adapter architecture establishes a modular foundation for completing native iOS parity in subsequent releases."
+              "The central challenge lies in divergent mobile OS background paradigms: Android requires exact alarm permissions and Doze management (implemented), whereas iOS requires deep AlarmKit integration (scaffolded).",
+              "The decoupled platform adapter architecture establishes a modular foundation for completing native iOS parity without destabilizing the functional Android core."
             ]
           },
           "sourceIds": [
@@ -261,10 +261,10 @@ export const projectRecords = [
       ],
       "pending": {
         "vi": [
-          "Kế hoạch hoàn thiện adapter AlarmKit và tối ưu hóa background scheduler trên các phiên bản hệ điều hành mới."
+          "Kế hoạch hoàn thiện tích hợp AlarmKit cho nền tảng iOS và tối ưu hóa scheduler cho các phiên bản hệ điều hành mới."
         ],
         "en": [
-          "Planned completion of the AlarmKit adapter and further background scheduler optimization across newer mobile OS versions."
+          "Planned completion of AlarmKit integration for iOS and optimizing background scheduling across upcoming OS releases."
         ]
       }
     },
@@ -273,7 +273,7 @@ export const projectRecords = [
         "category": "ỨNG DỤNG DI ĐỘNG",
         "summary": "Ứng dụng báo thức thông minh trên Flutter với cơ chế chống ngủ quên, tính toán chu kỳ lặp và xử lý tác vụ nền chuẩn xác.",
         "description": [
-          "Wake Up được thiết kế nhằm giải quyết triệt để thói quen tắt báo thức trong vô thức bằng các thử thách tư duy và vận động trước khi dừng chuông. Dự án áp dụng mô hình phân tách rõ ràng giữa lớp nghiệp vụ (domain), lưu trữ cục bộ (Drift/SQLite) và bộ điều phối nền tảng.",
+          "Wake Up phân tách rõ ràng giữa lớp nghiệp vụ (domain), lưu trữ cục bộ (Drift/SQLite) và bộ điều phối nền tảng. Scheduler trên Android đã hoàn thiện với AlarmManager và foreground service; adapter iOS được định hướng kiến trúc chuẩn bị cho tích hợp AlarmKit trong giai đoạn tới.",
           "Trên nền tảng Android, hệ thống tích hợp sâu với AlarmManager và foreground service để duy trì độ tin cậy tuyệt đối của chuông báo thức ngay cả khi thiết bị vào trạng thái tiết kiệm pin (Doze Mode)."
         ]
       },
@@ -281,7 +281,7 @@ export const projectRecords = [
         "category": "MOBILE APP",
         "summary": "Smart Flutter alarm clock application featuring wake-up challenges, recurring cycle calculations, and precision background scheduling.",
         "description": [
-          "Wake Up was conceived to counter unconscious alarm dismissal through cognitive and physical wake-up challenges before silence is granted. The application cleanly decouples business rules, local Drift/SQLite persistence, and native platform scheduling.",
+          "Wake Up cleanly decouples business rules, local Drift/SQLite persistence, and native platform scheduling. The Android scheduler is implemented with AlarmManager and foreground services; the iOS adapter provides an architectural scaffold prepared for future AlarmKit integration.",
           "On Android, the system integrates with AlarmManager and foreground services to guarantee alarm reliability even during system Doze Mode and aggressive battery optimization states."
         ]
       }
@@ -512,12 +512,12 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "Thách thức lớn nằm ở việc duy trì độ chính xác khi ảnh chụp thực tế bị ảnh hưởng bởi góc độ, điều kiện ánh sáng và tình trạng biến dạng của bao bì rác thải.",
-              "Định hướng phát triển tiếp theo bao gồm nâng cấp lên các kiến trúc phát hiện vật thể hiện đại (như YOLOv8) và chuyển đổi hệ thống lưu trữ sang PostgreSQL/Supabase trên môi trường đám mây."
+              "Thách thức cốt lõi nằm ở việc duy trì độ chính xác khi ảnh chụp thực tế bị ảnh hưởng bởi góc độ, điều kiện ánh sáng và độ biến dạng của vật thể rác thải sinh hoạt.",
+              "Hướng nghiên cứu tiếp theo của nhóm tập trung vào việc làm giàu tập dữ liệu thực tế tại các điểm thu gom rác và khảo sát các mô hình thị giác máy tính chuyên biệt hơn cho tác vụ phân loại đa vật thể."
             ],
             "en": [
-              "A primary engineering hurdle is maintaining robust generalization across challenging real-world conditions including variable lighting, complex backgrounds, and deformed packaging.",
-              "The planned engineering roadmap focuses on upgrading to state-of-the-art vision architectures (such as YOLOv8) and migrating backend persistence to scalable cloud PostgreSQL."
+              "A primary engineering hurdle is maintaining robust generalization across challenging real-world conditions including variable lighting, complex backgrounds, and deformed waste packaging.",
+              "Future research directions focus on enriching real-world datasets across municipal collection sites and surveying specialized vision models for multi-object waste recognition."
             ]
           },
           "sourceIds": [
@@ -529,10 +529,10 @@ export const projectRecords = [
       ],
       "pending": {
         "vi": [
-          "Kế hoạch nâng cấp mô hình phân loại lên YOLOv8-cls và mở rộng kiến trúc dữ liệu sang PostgreSQL trên đám mây."
+          "Kế hoạch khảo sát các mô hình thị giác máy tính chuyên biệt và mở rộng tập dữ liệu thực tế tại các điểm thu gom rác."
         ],
         "en": [
-          "Planned upgrade of the classification model to YOLOv8-cls and expanding data architecture to cloud PostgreSQL."
+          "Planned evaluation of specialized computer vision models and expanding real-world datasets across collection sites."
         ]
       }
     },
@@ -684,11 +684,11 @@ export const projectRecords = [
           "paragraphs": {
             "vi": [
               "Định hướng xây dựng một trò chơi giải đố vật lý hấp dẫn, kết hợp phản xạ thả bóng chính xác với hiệu ứng nảy và va chạm tự nhiên của các quả bóng tròn.",
-              "Mục tiêu kỹ thuật là duy trì vòng lặp game ổn định ở mức 60 FPS, đồng bộ chính xác giữa thế giới vật lý và giao diện người dùng mà không gây nghẽn luồng UI."
+              "Mục tiêu kỹ thuật là duy trì vòng lặp game tối ưu và mượt mà, đồng bộ chính xác giữa thế giới vật lý và giao diện người dùng mà không gây nghẽn luồng UI."
             ],
             "en": [
               "Conceived an engaging 2D physics puzzle game combining strategic ball positioning with realistic restitution, elasticity, and gravity dynamics.",
-              "Targeted a locked 60 FPS game loop, achieving zero-drift synchronization between Box2D physics bodies and Flutter UI overlays without UI thread stalls."
+              "Targeted an optimized, fluid game loop, achieving zero-drift synchronization between Box2D physics bodies and Flutter UI overlays without UI thread stalls."
             ]
           },
           "sourceIds": [
@@ -772,11 +772,11 @@ export const projectRecords = [
           "paragraphs": {
             "vi": [
               "Thách thức kỹ thuật lớn nhất là xử lý hiện tượng xuyên vật thể (tunneling) khi có quá nhiều va chạm xảy ra trong cùng một frame ở mật độ bóng cao.",
-              "Kế hoạch nâng cấp bao gồm lưu trữ điểm số bền vững qua LocalStorage/Cloud, tích hợp bảng xếp hạng cộng đồng và bổ sung hiệu ứng âm thanh, hạt (particle effects) sống động."
+              "Điểm số hiện tại được lưu trong bộ nhớ phiên chơi; việc tích hợp lưu trữ bền vững hoặc bảng xếp hạng trực tuyến là những hướng cải tiến có thể mở rộng tiếp theo."
             ],
             "en": [
               "The main technical challenge centered on preventing body tunneling and erratic jitter when high ball densities trigger concurrent multi-body contacts.",
-              "Future iterations aim to introduce persistent cloud leaderboards, responsive audio feedback, and dynamic particle systems upon successful ball mergers."
+              "Scores are currently managed within runtime session memory; persistent storage and online leaderboards represent future enhancement concepts."
             ]
           },
           "sourceIds": [
@@ -788,28 +788,28 @@ export const projectRecords = [
       ],
       "pending": {
         "vi": [
-          "Kế hoạch bổ sung bảng xếp hạng trực tuyến và tối ưu hóa hiệu năng render đa nền tảng."
+          "Kế hoạch khảo sát cơ chế lưu trữ điểm số bền vững và tối ưu hóa hiệu năng render vật lý đa nền tảng."
         ],
         "en": [
-          "Planned addition of online leaderboards and further cross-platform rendering optimizations."
+          "Planned exploration of persistent score storage and cross-platform physics rendering optimizations."
         ]
       }
     },
     "translations": {
       "vi": {
         "category": "GAME / VẬT LÝ 2D",
-        "summary": "Trò chơi thả và hợp nhất bóng vật lý 2D xây dựng bằng Flutter và Flame Forge2D, xử lý hàng đợi va chạm và vòng lặp 60 FPS ổn định.",
+        "summary": "Trò chơi thả và hợp nhất bóng vật lý 2D xây dựng bằng Flutter và Flame Forge2D, xử lý hàng đợi va chạm và vòng lặp gameplay mượt mà.",
         "description": [
           "Merge Ball Game lấy cảm hứng từ thể loại Suika Game, nơi người chơi tính toán quỹ đạo thả bóng vào bồn chứa để hợp nhất các cặp bóng cùng cấp độ thành quả bóng lớn hơn và đạt điểm số tối đa.",
-          "Dự án tập trung vào việc mô phỏng chuyển động cơ học mượt mà bằng engine Box2D (Forge2D), giải quyết triệt để bài toán xử lý va chạm đồng thời và đảm bảo tốc độ khung hình 60 FPS trên thiết bị di động."
+          "Dự án tập trung vào việc mô phỏng chuyển động cơ học mượt mà bằng engine Box2D (Forge2D), giải quyết triệt để bài toán xử lý va chạm đồng thời thông qua hàng đợi hợp nhất bất đồng bộ."
         ]
       },
       "en": {
         "category": "GAME / 2D PHYSICS",
-        "summary": "2D physics drop-and-merge game built with Flutter and Flame Forge2D, featuring contact collision queues and stable 60 FPS gameplay.",
+        "summary": "2D physics drop-and-merge game built with Flutter and Flame Forge2D, featuring contact collision queues and fluid gameplay loop.",
         "description": [
           "Merge Ball Game is inspired by the Suika puzzle genre, challenging players to strategically drop balls into a container to merge identical tiers into larger balls and maximize scores.",
-          "The engineering core centers on realistic Box2D (Forge2D) physics simulation, resolving simultaneous contact events through decoupled queues while maintaining a consistent 60 FPS on mobile hardware."
+          "The engineering core centers on realistic Box2D (Forge2D) physics simulation, resolving simultaneous contact events through decoupled asynchronous merge queues."
         ]
       }
     }
@@ -968,11 +968,11 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "Lựa chọn Flutter cho cả ứng dụng Khách hàng (gugugaga) và ứng dụng Shipper (gugugaga shipper) để tái sử dụng tối đa logic nghiệp vụ, đồng thời duy trì hiệu năng 60 FPS mượt mà trên cả Android và iOS.",
+              "Lựa chọn Flutter cho cả ứng dụng Khách hàng (gugugaga) và ứng dụng Shipper (gugugaga shipper) để tái sử dụng tối đa logic nghiệp vụ, đồng thời đảm bảo giao diện trực quan và trải nghiệm mượt mà trên cả Android và iOS.",
               "Xây dựng cổng quản trị web cho nhà hàng bằng React và Vite nhằm tối ưu tốc độ render, kết hợp backend Node.js/Express với Prisma ORM và Firebase để quản lý đơn hàng theo thời gian thực."
             ],
             "en": [
-              "Adopted Flutter across both the Customer app (gugugaga) and Shipper app (gugugaga shipper) to maximize cross-platform code reuse and deliver fluid native UI performance.",
+              "Adopted Flutter across both the Customer app (gugugaga) and Shipper app (gugugaga shipper) to maximize cross-platform code reuse and deliver fluid native UI performance on both Android and iOS.",
               "Engineered the restaurant operations panel with React and Vite for rapid updates, coupled with a Node.js/Express API layer utilizing Prisma ORM and Firebase for real-time order lifecycle tracking."
             ]
           },

@@ -31,5 +31,6 @@ export function createArticleMetadata(collection: keyof typeof collections) {
 }
 
 export function articleStaticParams(collection: keyof typeof collections) {
-  return collections[collection].filter((entry) => entry.status === "published").map((entry) => ({ slug: entry.slug }));
+  const published = collections[collection].filter((entry) => entry.status === "published").map((entry) => ({ slug: entry.slug }));
+  return published.length > 0 ? published : [{ slug: "_" }];
 }

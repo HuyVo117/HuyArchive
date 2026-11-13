@@ -3,8 +3,10 @@ import type { NextConfig } from "next";
 const sections = ["about", "projects", "skills", "timeline", "lab", "blog", "gaming", "gallery", "contact"];
 
 const config: NextConfig = {
+  output: "export",
+  trailingSlash: true,
   poweredByHeader: false,
-  images: { qualities: [90], imageSizes: [32, 48, 64, 96, 128, 256, 340, 384, 440] },
+  images: { unoptimized: true, qualities: [90], imageSizes: [32, 48, 64, 96, 128, 256, 340, 384, 440] },
   experimental: { globalNotFound: true },
   turbopack: { root: process.cwd() },
   async redirects() {

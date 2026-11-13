@@ -4,6 +4,8 @@ import { locales, localizedPath } from "@/lib/i18n";
 import { getVisibleProjects } from "@/content/projects";
 import { personalPages } from "@/content/identity";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getSiteOrigin();
   const paths = ["", "projects", ...personalPages, ...getVisibleProjects().filter((project) => project.caseStudy.status === "ready").map((project) => `projects/${project.slug}`)];
