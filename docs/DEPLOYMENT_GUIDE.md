@@ -51,7 +51,7 @@ Tạo **1 bản ghi CNAME** để chuyển hướng người dùng gõ `www`:
 
 ## 3. Cấu hình trên GitHub Repository
 
-Sau khi bạn push code lên repository GitHub (`HuyVo117/huy-archive` hoặc repository của bạn):
+Trong repository `HuyVo117/HuyArchive`:
 
 1. Truy cập **Settings** của repository trên GitHub.
 2. Tại thanh điều hướng bên trái, chọn **Pages**.
@@ -68,7 +68,7 @@ Sau khi bạn push code lên repository GitHub (`HuyVo117/huy-archive` hoặc re
 
 ## 4. Quy trình CI/CD Tự động (`.github/workflows/deploy.yml`)
 
-Workflow được kích hoạt tự động mỗi khi có commit push lên nhánh `master` hoặc `main`, hoặc chạy thủ công qua tab **Actions** -> **Deploy HUY // ARCHIVE to GitHub Pages** -> **Run workflow**.
+Workflow hiện **chỉ chạy thủ công** (khối `push` trong `deploy.yml` đang được chú thích) qua tab **Actions** -> **Deploy HUY // ARCHIVE to GitHub Pages** -> **Run workflow**.
 
 Quy trình bao gồm 3 Jobs nghiêm ngặt:
 1. **Job `quality` (Quality Gate):**
@@ -85,6 +85,14 @@ Quy trình bao gồm 3 Jobs nghiêm ngặt:
 3. **Job `deploy` (GitHub Pages Deployment):**
    - Xác thực quyền qua OIDC (`id-token: write`).
    - Triển khai artifact lên hạ tầng GitHub Pages chính thức.
+
+### Lỗi "account is locked due to a billing issue"
+
+Lần chạy #2 dừng sau 3 giây với thông báo: `The job was not started because your account is locked due to a billing issue.` Đây là khóa ở cấp tài khoản GitHub, không phải lỗi mã nguồn; chạy lại sẽ vẫn hỏng cho tới khi mở khóa:
+
+1. Mở **Settings** của tài khoản (không phải của repository) -> **Billing and licensing**, cập nhật phương thức thanh toán hoặc trả khoản còn nợ.
+2. Nếu không có khoản nợ nào mà vẫn bị khóa, gửi yêu cầu tại https://support.github.com.
+3. Khi đã mở khóa, chạy lại workflow.
 
 ---
 
