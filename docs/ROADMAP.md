@@ -17,7 +17,7 @@ Cập nhật: 23/12/2026. Thứ tự ưu tiên: đưa site lên mạng, làm dà
 - [ ] Sửa `www`: đang trỏ `huyvo117.github.io`, cần chuyển sang Cloudflare Tunnel.
 - [ ] Gửi sitemap trong Google Search Console.
 
-Hoàn thành khi web chạy bản mới, 20 URL trong sitemap đều trả 200 và `/downloads/` vẫn mở được.
+Hoàn thành khi web chạy bản mới, mọi URL trong sitemap đều trả 200 và `/downloads/` vẫn mở được.
 
 ## Task 06: Bằng chứng dự án
 
@@ -25,19 +25,18 @@ Hoàn thành khi web chạy bản mới, 20 URL trong sitemap đều trả 200 v
 - [ ] Merge Ball Game: ảnh gameplay và game over. Cần owner chụp.
 - [ ] AI Waste Classification: ảnh kết quả nhận diện và Grad-CAM. Cần checkpoint mô hình hoặc owner chụp.
 - [ ] GuGuGaGa: ảnh app khách hàng và shipper. Cần owner chụp.
-- [ ] Rà lại các câu khẳng định tuyệt đối ("độ tin cậy tuyệt đối", "giải quyết triệt để") thành mô tả kiểm chứng được. Cần owner duyệt.
+- [x] Đối chiếu nội dung bốn dự án với mã nguồn đã ghim; bỏ câu không chứng minh được, sửa chỗ sai (GuGuGaGa dùng Firestore, không dùng Prisma hay FCM).
 
 ## Task 07: Nội dung cá nhân
 
 - [ ] Mốc học tập và công việc cho Timeline. Cần owner cung cấp ngày.
 - [ ] CV tiếng Việt và tiếng Anh dạng PDF, nút tải ở trang Hồ sơ. Cần owner cung cấp file.
 - [x] Khung bài viết: tiêu đề mục, đoạn mã, nguồn tham chiếu; bài đã xuất bản tự hiện ở trang chủ, trang Ghi chép và sitemap.
-- [ ] Hai bài viết đầu đã viết xong ở dạng nháp trong `src/content/articles/`. Owner duyệt, rồi đổi `status` thành `published`.
-- [ ] Cho đến khi có bài: cân nhắc ẩn mục "AI Lab & Ghi chép" đang trống trên trang chủ.
+- [x] Hai bài viết đầu đã xuất bản trên nhánh `task-04`. Muốn ẩn bài nào thì đổi `status` thành `draft`.
 
 ## Task 08: Vận hành
 
-- [ ] Chạy kiểm tra chất lượng trên mỗi pull request (cần mở khóa thanh toán GitHub).
+- [x] Workflow `ci.yml` chạy lint, typecheck, test và build trên mỗi pull request. Chỉ chạy được sau khi mở khóa thanh toán GitHub.
 - [ ] Quyết định bỏ hay giữ workflow GitHub Pages.
 - [ ] Bản chơi thử Merge Ball trên web, nếu bản build Flutter web chạy mượt.
 

@@ -75,11 +75,11 @@ Trên bản tĩnh, `/` chuyển tới `/vi/` bằng `public/index.html`. Static 
 - Project records/credit ở `src/content/project-records.ts`; kiểu ở `project-types.ts`, runtime validation ở `project-schema.ts`, lookup/sort ở `projects.ts`. Validation chạy khi import/build. `status: draft` không resolve; case study `pending` không có detail route. Mỗi case ready cần năm section song ngữ, nguồn code ghim commit và các tham chiếu hợp lệ.
 - Dictionary homepage dùng cùng schema trong `src/content/dictionaries.ts`.
 - Blog/Lab ở `src/content/articles.ts`, mỗi bài một file trong `src/content/articles/`, kiểu `Article` trong `types.ts`. Chỉ `published` và có bản dịch locale mới resolve thành trang. Không thêm record mẫu vào production data.
-- Khi có origin thật, sitemap liệt kê homepage, bốn trang identity, Projects index và các case ready đã published. Article/draft/shell khác vẫn không được liệt kê. Preview local tiếp tục noindex.
+- Khi có origin thật, sitemap liệt kê homepage, bốn trang identity, Projects index, các case ready đã published và các bài đã published. Bản nháp và trang chưa có bài không được liệt kê. Preview local tiếp tục noindex.
 
 ## SEO / môi trường
 
-Khi build không có `SITE_URL`: tất cả metadata `noindex`, robots `Disallow: /`, sitemap rỗng. Bản deploy phải build với `SITE_URL=https://congtytnhhthachbo.site`; script deploy từ chối bản thiếu biến này. Đây là biến build-time: thay đổi cần build lại. Sitemap có 20 URL (10 trang × 2 ngôn ngữ), đều có dấu `/` ở cuối để khớp canonical. Lab, Blog, Gaming và Gallery vẫn `noindex` kể cả khi đặt origin.
+Khi build không có `SITE_URL`: tất cả metadata `noindex`, robots `Disallow: /`, sitemap rỗng. Bản deploy phải build với `SITE_URL=https://congtytnhhthachbo.site`; script deploy từ chối bản thiếu biến này. Đây là biến build-time: thay đổi cần build lại. Sitemap gồm 20 URL cố định (10 trang × 2 ngôn ngữ) cộng trang Ghi chép và từng bài đã xuất bản, đều có dấu `/` ở cuối để khớp canonical. Gaming và Gallery vẫn `noindex` kể cả khi đặt origin; Lab và Blog cũng vậy cho tới khi có bài published.
 
 Ảnh cá nhân có quyền riêng tư: chỉ deploy khi owner đồng ý. Grading/crop nằm trong CSS theo00B; source byte-identical được giữ trong `public/images/`. Không có WebGL, CMS, analytics, backend form hoặc GitHub live sync.
 

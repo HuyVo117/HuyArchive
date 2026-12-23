@@ -22,7 +22,7 @@ const skipToday = `if (sortedDays.contains(candidate.weekday)) {
 
 export const nextAlarm: Article = {
   slug: "next-alarm-calculator",
-  status: "draft",
+  status: "published",
   sources: [
     { label: "next_alarm_calculator.dart", url: `${repo}/lib/features/alarms/domain/next_alarm_calculator.dart` },
   ],
@@ -30,7 +30,7 @@ export const nextAlarm: Article = {
     vi: {
       title: "Tính lần chuông kế tiếp: vì sao phải xét 8 ngày",
       summary: "Một tuần có 7 ngày, nhưng vòng lặp trong Wake Up chạy 8 lần. Lần thứ tám xử lý đúng một trường hợp dễ bị bỏ sót.",
-      publishedAt: "2026-12-23",
+      publishedAt: "2026-12-24",
       paragraphs: [
         "Báo thức lặp nghe có vẻ đơn giản: người dùng chọn giờ, chọn các thứ trong tuần, ứng dụng tìm lần kêu gần nhất. Trong Wake Up, việc này nằm trong NextAlarmCalculator, một lớp Dart thuần không phụ thuộc giao diện hay plugin.",
         { heading: "Thử từng ngày" },
@@ -50,7 +50,7 @@ export const nextAlarm: Article = {
     en: {
       title: "Finding the next alarm: why the loop checks 8 days",
       summary: "A week has 7 days, but the loop in Wake Up runs 8 times. The eighth pass handles one case that is easy to miss.",
-      publishedAt: "2026-12-23",
+      publishedAt: "2026-12-24",
       paragraphs: [
         "A repeating alarm sounds simple: the user picks a time and some weekdays, and the app finds the nearest occurrence. In Wake Up this lives in NextAlarmCalculator, a plain Dart class with no dependency on the UI or any plugin.",
         { heading: "Trying one day at a time" },

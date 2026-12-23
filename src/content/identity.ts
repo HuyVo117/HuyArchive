@@ -10,7 +10,7 @@ export const identityBio: Localized<readonly string[]> = {
     "Từ các ứng dụng di động đa nền tảng, hệ thống full-stack đến các giải pháp Computer Vision và AI microservices, tôi luôn theo đuổi sự chỉn chu trong thiết kế hệ thống, khả năng mở rộng và trải nghiệm người dùng. HUY // ARCHIVE là không gian ghi lại các dự án tiêu biểu cùng hành trình kỹ thuật của tôi."
   ],
   en: [
-    "I’m Võ Nhật Huy, Project Lead, Software Developer, and AI Engineer. I focus on architectural research, technology strategy, and leading engineering solutions that transform complex concepts into robust digital products.",
+    "I’m Võ Nhật Huy, Project Lead, Software Developer, and AI Engineer. I focus on architectural research, technology strategy, and leading engineering solutions that turn complex ideas into working products.",
     "From cross-platform mobile apps and full-stack architectures to Computer Vision and AI microservices, I prioritize scalable system design, clean execution, and intuitive user experiences. HUY // ARCHIVE documents these selected projects and my engineering journey."
   ],
 };

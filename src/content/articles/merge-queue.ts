@@ -24,7 +24,7 @@ const process = `for (final pair in merges) {
 
 export const mergeQueue: Article = {
   slug: "merge-queue",
-  status: "draft",
+  status: "published",
   sources: [
     { label: "merge_ball_game.dart", url: `${repo}/merge_ball_game.dart` },
     { label: "components/ball.dart", url: `${repo}/components/ball.dart` },
@@ -33,7 +33,7 @@ export const mergeQueue: Article = {
     vi: {
       title: "Hợp nhất bóng mà không sửa thế giới vật lý giữa chừng",
       summary: "Trong Merge Ball, hai quả bóng chạm nhau chưa hợp nhất ngay. Chúng vào một hàng đợi, và hàng đợi này giải quyết ba vấn đề khác nhau.",
-      publishedAt: "2026-12-23",
+      publishedAt: "2026-12-24",
       paragraphs: [
         "Luật của Merge Ball ngắn gọn: hai quả bóng cùng cấp chạm nhau thì biến thành một quả lớn hơn. Cách viết đầu tiên người ta nghĩ tới là xóa hai quả cũ và tạo quả mới ngay trong hàm báo va chạm. Với Forge2D thì không nên làm vậy.",
         { heading: "Không đổi thế giới khi nó đang tính" },
@@ -54,7 +54,7 @@ export const mergeQueue: Article = {
     en: {
       title: "Merging balls without changing the physics world mid-step",
       summary: "In Merge Ball, two balls that touch do not merge right away. They enter a queue, and that queue solves three separate problems.",
-      publishedAt: "2026-12-23",
+      publishedAt: "2026-12-24",
       paragraphs: [
         "The rule of Merge Ball is short: when two balls of the same level touch, they become one larger ball. The first idea is to delete both balls and create the new one inside the collision callback. With Forge2D, that is a bad place to do it.",
         { heading: "Do not change the world while it is computing" },

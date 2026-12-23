@@ -156,11 +156,11 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "Định hướng xây dựng một ứng dụng báo thức tin cậy cao trên di động, khắc phục tình trạng tắt chuông tự động hoặc bỏ lỡ lịch hẹn do quản lý pin nghiêm ngặt của hệ điều hành.",
+              "Wake Up hướng tới một ứng dụng báo thức di động đáng tin cậy, giảm tình trạng chuông bị tắt hoặc bỏ lỡ do hệ điều hành quản lý pin nghiêm ngặt.",
               "Tách biệt hoàn toàn thuật toán tính toán lịch chuông kế tiếp khỏi giao diện người dùng và platform service, tích hợp chức năng báo thức bằng video bây giờ người dùng có khả năng tùy chỉnh video yêu thích cho báo thức của mình."
             ],
             "en": [
-              "Wake Up set out to be a dependable mobile alarm, addressing alarms that are silenced or missed because of the operating system's strict battery management.",
+              "Wake Up aims to be a dependable mobile alarm and to reduce alarms that are silenced or missed because of the operating system's strict battery management.",
               "The logic that calculates the next alarm is kept fully separate from the UI and platform services. Users can also set a favorite video as their alarm."
             ]
           },
@@ -178,7 +178,7 @@ export const projectRecords = [
           "paragraphs": {
             "vi": [
               "Lớp AlarmRepository sử dụng Drift/SQLite để quản lý trạng thái dữ liệu reactive, cung cấp luồng Stream cập nhật danh sách báo thức tức thì lên UI.",
-              "Tổ chức luồng ChallengeFlowScreen với các thử thách logic đa dạng (toán học, lắc máy, quét QR, chụp ảnh nhận diện) thông qua ChallengeFactory, buộc người dùng phải tỉnh táo hoàn toàn trước khi vô hiệu hóa chuông."
+              "Tổ chức luồng ChallengeFlowScreen với các thử thách logic đa dạng (toán học, lắc máy, quét QR, chụp ảnh nhận diện) thông qua ChallengeFactory, giúp người dùng tỉnh táo hơn trước khi tắt chuông."
             ],
             "en": [
               "AlarmRepository uses Drift/SQLite for reactive data persistence, exposing streams that automatically keep the alarm list in the UI up to date.",
@@ -223,7 +223,7 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "NextAlarmCalculator quét lịch trình từ thời điểm hiện tại tới 7 ngày tiếp theo, tự động phân nhánh logic một lần (one-shot) và lặp lại theo tuần, loại trừ chính xác các mốc thời gian đã trôi qua trong ngày.",
+              "NextAlarmCalculator quét lịch trình từ thời điểm hiện tại tới 7 ngày tiếp theo, tự động phân nhánh logic một lần (one-shot) và lặp lại theo tuần, và bỏ qua giờ báo thức đã trôi qua trong ngày.",
               "Tích hợp cơ chế thoát khẩn cấp an toàn với thao tác giữ phím và xác nhận đa bước, cân bằng giữa tính kỷ luật của thử thách và tính thực tiễn khi người dùng gặp tình huống khẩn cấp."
             ],
             "en": [
@@ -245,11 +245,11 @@ export const projectRecords = [
           "paragraphs": {
             "vi": [
               "Thách thức cốt lõi là sự khác biệt giữa cơ chế quản lý tác vụ nền của Android và iOS: Android yêu cầu quyền báo thức chính xác (exact alarm) và xử lý Doze Mode (đã có implementation), trong khi iOS đòi hỏi tích hợp sâu với AlarmKit (hiện là platform gate scaffold).",
-              "Kiến trúc adapter độc lập giúp hệ thống có thể mở rộng hoàn thiện hỗ trợ iOS mà không ảnh hưởng đến phần lõi Android đã hoạt động ổn định."
+              "Mỗi nền tảng có một adapter riêng, nên phần iOS có thể hoàn thiện sau mà không phải sửa phần Android hiện có."
             ],
             "en": [
               "The central challenge lies in divergent mobile OS background paradigms: Android requires exact alarm permissions and Doze management (implemented), whereas iOS requires deep AlarmKit integration (scaffolded).",
-              "The decoupled platform adapter architecture establishes a modular foundation for completing native iOS parity without destabilizing the functional Android core."
+              "Each platform has its own adapter, so iOS support can be completed later without changing the existing Android side."
             ]
           },
           "sourceIds": [
@@ -271,18 +271,18 @@ export const projectRecords = [
     "translations": {
       "vi": {
         "category": "ỨNG DỤNG DI ĐỘNG",
-        "summary": "Ứng dụng báo thức thông minh trên Flutter với cơ chế chống ngủ quên, tính toán chu kỳ lặp và xử lý tác vụ nền chuẩn xác.",
+        "summary": "Ứng dụng báo thức thông minh trên Flutter với cơ chế chống ngủ quên, tính lịch lặp theo thứ và báo thức chạy nền trên Android.",
         "description": [
-          "Wake Up phân tách rõ ràng giữa lớp nghiệp vụ (domain), lưu trữ cục bộ (Drift/SQLite) và bộ điều phối nền tảng. Scheduler trên Android đã hoàn thiện với AlarmManager và foreground service; adapter iOS được định hướng kiến trúc chuẩn bị cho tích hợp AlarmKit trong giai đoạn tới.",
-          "Trên nền tảng Android, hệ thống tích hợp sâu với AlarmManager và foreground service để duy trì độ tin cậy tuyệt đối của chuông báo thức ngay cả khi thiết bị vào trạng thái tiết kiệm pin (Doze Mode)."
+          "Wake Up phân tách rõ ràng giữa lớp nghiệp vụ (domain), lưu trữ cục bộ (Drift/SQLite) và bộ điều phối nền tảng. Scheduler trên Android đã được cài đặt qua gói alarm của Flutter; adapter iOS được định hướng kiến trúc chuẩn bị cho tích hợp AlarmKit trong giai đoạn tới.",
+          "Trên Android, ứng dụng xin quyền báo thức chính xác, khai báo foreground service và yêu cầu bỏ qua tối ưu pin, để chuông vẫn có thể kêu khi máy ở chế độ tiết kiệm pin (Doze Mode)."
         ]
       },
       "en": {
         "category": "MOBILE APP",
-        "summary": "Smart Flutter alarm clock application featuring wake-up challenges, recurring cycle calculations, and precision background scheduling.",
+        "summary": "Smart Flutter alarm clock application featuring wake-up challenges, weekday repeat scheduling, and background alarms on Android.",
         "description": [
-          "Wake Up cleanly decouples business rules, local Drift/SQLite persistence, and native platform scheduling. The Android scheduler is implemented with AlarmManager and foreground services; the iOS adapter provides an architectural scaffold prepared for future AlarmKit integration.",
-          "On Android, the system integrates with AlarmManager and foreground services to guarantee alarm reliability even during system Doze Mode and aggressive battery optimization states."
+          "Wake Up cleanly decouples business rules, local Drift/SQLite persistence, and native platform scheduling. The Android scheduler is implemented with Flutter's alarm package; the iOS adapter provides an architectural scaffold prepared for future AlarmKit integration.",
+          "On Android, the app requests exact alarm access and declares a foreground service and a battery optimization exemption, so that alarms can still ring while the device is in Doze Mode."
         ]
       }
     }
@@ -454,7 +454,7 @@ export const projectRecords = [
           "paragraphs": {
             "vi": [
               "Dẫn dắt định hướng xây dựng giải pháp phân loại rác tự động nhằm nâng cao ý thức phân loại tại nguồn, kết nối công nghệ AI hiện đại với bài toán môi trường thực tế.",
-              "Điều phối nhóm nghiên cứu lựa chọn mô hình thị giác máy tính vừa đảm bảo độ chính xác vừa tối ưu tốc độ phản hồi trên hạ tầng web tiêu chuẩn."
+              "Điều phối nhóm chọn mô hình thị giác máy tính cân bằng giữa độ chính xác và tốc độ phản hồi trên web."
             ],
             "en": [
               "Directed the vision for automated waste segregation to promote source-level recycling, connecting practical sustainability challenges with modern AI vision capabilities.",
@@ -475,12 +475,12 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "Định hướng xây dựng pipeline suy luận sử dụng backbone MobileNetV3-Large để tối ưu tài nguyên tính toán, kết hợp tiền xử lý ảnh và trích xuất độ tin cậy cho từng lớp rác thải.",
+              "Định hướng xây dựng pipeline suy luận sử dụng backbone MobileNetV3-Large vì mô hình này nhẹ, kết hợp tiền xử lý ảnh và trích xuất độ tin cậy cho từng lớp rác thải.",
               "Tích hợp thuật toán Grad-CAM gắn trực tiếp hook vào tầng convolution cuối cùng, sinh bản đồ nhiệt trực quan hóa vùng chú ý của mạng nơ-ron và cho phép người xem đối chiếu ảnh gốc, heatmap hoặc overlay."
             ],
             "en": [
-              "Guided the inference pipeline architecture around a MobileNetV3-Large backbone for lightweight computation, paired with rigorous image preprocessing and per-class confidence scoring.",
-              "Integrated Grad-CAM forward-backward hooks into the final convolutional layer, producing transparent heatmaps that allow users to inspect the neural network's visual attention via raw, heatmap, and overlay views."
+              "Guided the inference pipeline architecture around a MobileNetV3-Large backbone for lightweight computation, paired with image preprocessing and per-class confidence scoring.",
+              "Integrated Grad-CAM forward-backward hooks into the final convolutional layer, producing heatmaps that allow users to inspect the neural network's visual attention via raw, heatmap, and overlay views."
             ]
           },
           "sourceIds": [
@@ -497,12 +497,12 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "Frontend xây dựng trên nền tảng React và Vite, giao tiếp với backend FastAPI qua RESTful API tiêu chuẩn với cơ chế xử lý lỗi mạng linh hoạt.",
+              "Frontend xây dựng trên nền tảng React và Vite, giao tiếp với backend FastAPI qua RESTful API tiêu chuẩn có xử lý lỗi mạng.",
               "FastAPI nạp trọng số mô hình vào bộ nhớ trong vòng đời lifespan, kết hợp cơ sở dữ liệu SQLite để lưu trữ lịch sử nhận diện và thu thập phản hồi của người dùng phục vụ tái huấn luyện."
             ],
             "en": [
-              "The frontend is engineered with React and Vite, interfacing with a high-throughput FastAPI backend via clean RESTful endpoints and resilient error handling.",
-              "FastAPI preloads PyTorch model weights during application lifespan, backed by SQLite to record classification histories, audit logs, and user feedback for continuous improvement."
+              "The frontend is engineered with React and Vite, and talks to a FastAPI backend through REST endpoints, with network error handling.",
+              "FastAPI preloads PyTorch model weights during application lifespan, backed by SQLite to record classification history and user feedback for later retraining."
             ]
           },
           "sourceIds": [
@@ -572,8 +572,8 @@ export const projectRecords = [
         "category": "TRÍ TUỆ NHÂN TẠO",
         "summary": "Hệ thống phân loại rác thải tự động sử dụng Computer Vision: React frontend, FastAPI backend, mô hình PyTorch và bản đồ giải thích Grad-CAM.",
         "description": [
-          "Hệ thống ứng dụng Computer Vision giúp người dùng phân loại rác thải sinh hoạt nhanh chóng qua hình ảnh, cung cấp hướng dẫn xử lý và tái chế phù hợp. Dự án kết hợp mô hình học sâu tối ưu cho thiết bị với giao diện web trực quan.",
-          "Để tăng cường tính minh bạch và độ tin cậy của mô hình, giải pháp tích hợp kỹ thuật Explainable AI (Grad-CAM), giúp người dùng nhìn thấy rõ vùng đặc trưng thị giác mà mạng nơ-ron tập trung khi đưa ra kết luận."
+          "Hệ thống ứng dụng Computer Vision giúp người dùng phân loại rác thải sinh hoạt nhanh chóng qua hình ảnh, cung cấp hướng dẫn xử lý và tái chế phù hợp. Dự án kết hợp mô hình học sâu gọn nhẹ với giao diện web.",
+          "Kỹ thuật Explainable AI (Grad-CAM) tạo bản đồ nhiệt cho thấy vùng ảnh nào ảnh hưởng nhiều nhất đến kết quả phân loại, để người dùng tự đánh giá."
         ]
       },
       "en": {
@@ -581,7 +581,7 @@ export const projectRecords = [
         "summary": "Automated waste classification system using Computer Vision: React frontend, FastAPI backend, PyTorch models, and Grad-CAM explainability maps.",
         "description": [
           "An automated Computer Vision application designed to assist users in categorizing municipal solid waste through imagery, delivering contextual handling and recycling guidance. Bridges an efficient deep learning model with an accessible web application.",
-          "To establish trust and algorithmic transparency, the solution incorporates Explainable AI (Grad-CAM) to render visual heatmaps highlighting the exact pixel regions driving classification inferences."
+          "An Explainable AI technique, Grad-CAM, renders heatmaps of the image regions that most influenced a classification, so users can judge the result for themselves."
         ]
       }
     }
@@ -714,12 +714,12 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "Định hướng xây dựng một trò chơi giải đố vật lý hấp dẫn, kết hợp phản xạ thả bóng chính xác với hiệu ứng nảy và va chạm tự nhiên của các quả bóng tròn.",
-              "Mục tiêu kỹ thuật là duy trì vòng lặp game tối ưu và mượt mà, đồng bộ chính xác giữa thế giới vật lý và giao diện người dùng mà không gây nghẽn luồng UI."
+              "Merge Ball là trò chơi giải đố vật lý: người chơi chọn vị trí thả, còn độ nảy, ma sát và va chạm quyết định phần còn lại.",
+              "Mục tiêu kỹ thuật là giữ thế giới vật lý ổn định khi nhiều bóng hợp nhất cùng lúc, và tách phần hiển thị điểm khỏi phần mô phỏng."
             ],
             "en": [
               "Conceived an engaging 2D physics puzzle game combining strategic ball positioning with realistic restitution, elasticity, and gravity dynamics.",
-              "Targeted an optimized, fluid game loop, achieving zero-drift synchronization between Box2D physics bodies and Flutter UI overlays without UI thread stalls."
+              "The engineering goal was to keep the physics world stable when several balls merge at once, and to keep the score display separate from the simulation."
             ]
           },
           "sourceIds": [
@@ -731,7 +731,7 @@ export const projectRecords = [
         {
           "id": "approach",
           "title": {
-            "vi": "Mô phỏng vật lý & Xử lý va chạm bất đồng bộ",
+            "vi": "Mô phỏng vật lý & Hàng đợi va chạm",
             "en": "Physics Engine & Contact Queueing"
           },
           "paragraphs": {
@@ -757,7 +757,7 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "Ứng dụng Flutter bọc GameWidget kết hợp với overlayBuilderMap để hiển thị giao diện điểm số (score) và màn hình kết thúc (game over) một cách mượt mà.",
+              "Ứng dụng Flutter bọc GameWidget kết hợp với overlayBuilderMap để hiển thị giao diện điểm số (score) và màn hình kết thúc (game over) phía trên khung game.",
               "GameConfig đóng vai trò trung tâm lưu trữ toàn bộ tham số cân bằng game: kích thước bồn chứa, gia tốc trọng lực, thời gian chờ thả bóng và đặc tính kích thước/màu sắc của từng cấp độ bóng."
             ],
             "en": [
@@ -802,11 +802,11 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "Thách thức kỹ thuật lớn nhất là xử lý hiện tượng xuyên vật thể (tunneling) khi có quá nhiều va chạm xảy ra trong cùng một frame ở mật độ bóng cao.",
+              "Bóng lớn có thể xuyên qua vật khác khi di chuyển nhanh (tunneling). Game bật chế độ bullet của Box2D cho bóng từ cấp 8 trở lên để giảm hiện tượng này.",
               "Điểm số hiện tại được lưu trong bộ nhớ phiên chơi; việc tích hợp lưu trữ bền vững hoặc bảng xếp hạng trực tuyến là những hướng cải tiến có thể mở rộng tiếp theo."
             ],
             "en": [
-              "The main technical challenge centered on preventing body tunneling and erratic jitter when high ball densities trigger concurrent multi-body contacts.",
+              "Large balls can pass through other bodies when they move fast (tunneling). The game turns on Box2D's bullet mode for balls of level 8 and above to reduce it.",
               "Scores are currently managed within runtime session memory; persistent storage and online leaderboards represent future enhancement concepts."
             ]
           },
@@ -829,18 +829,18 @@ export const projectRecords = [
     "translations": {
       "vi": {
         "category": "GAME / VẬT LÝ 2D",
-        "summary": "Trò chơi thả và hợp nhất bóng vật lý 2D xây dựng bằng Flutter và Flame Forge2D, xử lý hàng đợi va chạm và vòng lặp gameplay mượt mà.",
+        "summary": "Trò chơi thả và hợp nhất bóng vật lý 2D xây dựng bằng Flutter và Flame Forge2D, dùng hàng đợi để xử lý các cặp bóng va chạm.",
         "description": [
           "Merge Ball Game lấy cảm hứng từ thể loại Suika Game, nơi người chơi tính toán quỹ đạo thả bóng vào bồn chứa để hợp nhất các cặp bóng cùng cấp độ thành quả bóng lớn hơn và đạt điểm số tối đa.",
-          "Dự án tập trung vào việc mô phỏng chuyển động cơ học mượt mà bằng engine Box2D (Forge2D), giải quyết triệt để bài toán xử lý va chạm đồng thời thông qua hàng đợi hợp nhất bất đồng bộ."
+          "Trọng tâm kỹ thuật là mô phỏng vật lý bằng Box2D (Forge2D). Các cặp bóng va chạm cùng lúc được đưa vào hàng đợi và hợp nhất sau mỗi bước vật lý."
         ]
       },
       "en": {
         "category": "GAME / 2D PHYSICS",
-        "summary": "2D physics drop-and-merge game built with Flutter and Flame Forge2D, featuring contact collision queues and fluid gameplay loop.",
+        "summary": "2D physics drop-and-merge game built with Flutter and Flame Forge2D, with a queue that handles colliding pairs.",
         "description": [
           "Merge Ball Game is inspired by the Suika puzzle genre, challenging players to strategically drop balls into a container to merge identical tiers into larger balls and maximize scores.",
-          "The engineering core centers on realistic Box2D (Forge2D) physics simulation, resolving simultaneous contact events through decoupled asynchronous merge queues."
+          "The technical focus is physics simulation with Box2D (Forge2D). Pairs that collide at the same time enter a queue and merge after each physics step."
         ]
       }
     }
@@ -1009,12 +1009,12 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "Định hướng xây dựng nền tảng giao đồ ăn toàn diện cho thị trường ẩm thực Việt Nam, giải quyết bài toán đồng bộ dữ liệu thời gian thực giữa ba nhóm người dùng: khách hàng, tài xế shipper và nhà hàng.",
-              "Với vai trò Project Lead, tôi đề xuất kiến trúc end-to-end, thiết lập lộ trình phân rã microservices và lựa chọn giải pháp công nghệ phù hợp nhất cho từng thành phần trong chuỗi giá trị."
+              "GuGuGaGa là nền tảng đặt và giao đồ ăn, nơi ba nhóm người dùng cùng theo dõi một đơn hàng: khách hàng, shipper và quản trị viên nhà hàng.",
+              "Với vai trò Project Lead, tôi đề xuất kiến trúc end-to-end, thiết lập lộ trình phân rã microservices và lựa chọn công nghệ cho từng thành phần."
             ],
             "en": [
-              "Envisioned and orchestrated a comprehensive food delivery ecosystem tailored for the Vietnamese market, solving real-time state synchronization across customers, delivery drivers, and restaurant operators.",
-              "Serving as Project Lead, I spearheaded the end-to-end architecture, defined service decomposition boundaries, and selected optimal technology stacks for each tier in the platform."
+              "GuGuGaGa is a food ordering and delivery platform where three groups follow the same order: customers, delivery drivers, and restaurant administrators.",
+              "Serving as Project Lead, I spearheaded the end-to-end architecture, defined service decomposition boundaries, and selected the technology for each tier."
             ]
           },
           "sourceIds": [
@@ -1030,12 +1030,12 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "Lựa chọn Flutter cho cả ứng dụng Khách hàng (gugugaga) và ứng dụng Shipper (gugugaga shipper) để tái sử dụng tối đa logic nghiệp vụ, đồng thời đảm bảo giao diện trực quan và trải nghiệm mượt mà trên cả Android và iOS.",
-              "Xây dựng cổng quản trị web cho nhà hàng bằng React và Vite nhằm tối ưu tốc độ render, kết hợp backend Node.js/Express với Prisma ORM và Firebase để quản lý đơn hàng theo thời gian thực."
+              "Lựa chọn Flutter cho cả ứng dụng Khách hàng (gugugaga) và ứng dụng Shipper (gugugaga shipper) để tái sử dụng tối đa logic nghiệp vụ, và dùng chung một ngôn ngữ cho cả hai ứng dụng.",
+              "Xây dựng cổng quản trị web cho nhà hàng bằng React và Vite, kết hợp backend Node.js/Express lưu dữ liệu trên Firebase Firestore. Ứng dụng di động cập nhật trạng thái đơn bằng cách hỏi lại máy chủ theo chu kỳ."
             ],
             "en": [
-              "Adopted Flutter across both the Customer app (gugugaga) and Shipper app (gugugaga shipper) to maximize cross-platform code reuse and deliver fluid native UI performance on both Android and iOS.",
-              "Engineered the restaurant operations panel with React and Vite for rapid updates, coupled with a Node.js/Express API layer utilizing Prisma ORM and Firebase for real-time order lifecycle tracking."
+              "Adopted Flutter across both the Customer app (gugugaga) and Shipper app (gugugaga shipper) to reuse business logic and keep both apps in one language.",
+              "Engineered the restaurant operations panel with React and Vite, backed by a Node.js/Express API that stores data in Firebase Firestore. The mobile apps refresh order status by polling the server."
             ]
           },
           "sourceIds": [
@@ -1053,12 +1053,12 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "Kiến trúc hệ thống được phân tầng rõ rệt: Mobile Apps và React Web giao tiếp với Backend trung tâm qua REST API; Backend điều phối cơ sở dữ liệu và tích hợp Firebase Cloud Messaging cho thông báo đẩy.",
-              "Tách biệt AI Service thành một microservice độc lập viết bằng Python/Flask, chuyên trách nạp mô hình PyTorch để xử lý nhận diện món ăn từ hình ảnh mà không gây ảnh hưởng đến hiệu năng của luồng đặt hàng chính."
+              "Kiến trúc hệ thống được phân tầng rõ rệt: Mobile Apps và React Web giao tiếp với Backend trung tâm qua REST API; Backend quản lý dữ liệu và lưu thông báo trong ứng dụng cho từng người dùng.",
+              "Tách biệt AI Service thành một microservice độc lập viết bằng Python/Flask, chuyên trách nạp mô hình PyTorch để nhận diện món ăn từ hình ảnh, tách khỏi luồng đặt hàng chính."
             ],
             "en": [
-              "The decoupled system architecture connects mobile clients and web interfaces through a centralized REST API, managing persistence while delegating push alerts via Firebase Cloud Messaging.",
-              "Isolated the AI vision engine into an autonomous Python/Flask microservice, executing PyTorch food recognition pipelines without burdening transactional ordering throughput."
+              "The decoupled system architecture connects mobile clients and web interfaces through a centralized REST API, which manages persistence and stores in-app notifications for each user.",
+              "Isolated the AI vision engine into an autonomous Python/Flask microservice, which runs PyTorch food recognition separately from the ordering flow."
             ]
           },
           "sourceIds": [
@@ -1075,12 +1075,12 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "Luồng đặt hàng khép kín: Khách hàng chọn món hoặc quét ảnh AI để gợi ý món ăn -> Backend tạo đơn và gửi thông báo -> Shipper nhận đơn và cập nhật trạng thái di chuyển -> Admin theo dõi tiến độ tổng thể.",
-              "Hệ thống backend triển khai middleware xác thực JWT, phân quyền theo vai trò (Customer, Shipper, Admin) và xử lý ngoại lệ đồng bộ, đảm bảo tính toàn vẹn của dữ liệu giao dịch."
+              "Luồng đặt hàng khép kín: Khách hàng chọn món hoặc quét ảnh AI để gợi ý món ăn → Backend tạo đơn và gửi thông báo → Shipper nhận đơn và cập nhật trạng thái di chuyển → Admin theo dõi tiến độ tổng thể.",
+              "Hệ thống backend triển khai middleware xác thực JWT, phân quyền theo vai trò và luồng xác thực riêng cho shipper."
             ],
             "en": [
-              "Closed-loop order lifecycle: Customer adds items or triggers AI photo dish suggestions -> Backend registers orders and broadcasts dispatch events -> Shipper accepts and streams transit milestones -> Admin monitors operational health.",
-              "The backend architecture implements JWT authentication middleware, granular role-based access control (Customer, Shipper, Admin), and unified exception interceptors to guarantee transactional integrity."
+              "Closed-loop order lifecycle: Customer adds items or triggers AI photo dish suggestions → Backend creates the order and a notification → Shipper accepts it and updates its status → Admin follows overall progress.",
+              "The backend architecture implements JWT authentication middleware, role-based access control, and a separate authentication flow for drivers."
             ]
           },
           "sourceIds": [
@@ -1096,11 +1096,11 @@ export const projectRecords = [
           },
           "paragraphs": {
             "vi": [
-              "Thách thức kỹ thuật phức tạp nhất là xử lý xung đột đơn hàng khi nhiều shipper cùng nhận một đơn tại cùng một thời điểm trong điều kiện mạng di động không ổn định.",
+              "Điểm cần cải thiện là xung đột khi nhiều shipper cùng nhận một đơn. Backend hiện kiểm tra đơn đã có tài xế chưa rồi mới ghi; bước tiếp theo là gộp hai thao tác này vào một transaction của Firestore.",
               "Kế hoạch nâng cấp hệ thống bao gồm tích hợp thuật toán phân bổ đơn hàng thông minh dựa trên vị trí địa lý thực tế (geofencing) và đóng gói toàn bộ microservices bằng Docker/Kubernetes."
             ],
             "en": [
-              "The primary engineering challenge revolved around concurrency control and race condition prevention when multiple drivers simultaneously accept dispatch offers under volatile cellular networks.",
+              "One area to improve is several drivers accepting the same order at once. The backend currently checks for an assigned driver and then writes; the next step is to combine both in a single Firestore transaction.",
               "Future engineering iterations focus on deploying geofencing-driven driver assignment algorithms and containerizing the entire microservices mesh with Docker and Kubernetes."
             ]
           },
@@ -1124,16 +1124,16 @@ export const projectRecords = [
         "category": "NỀN TẢNG FULL-STACK",
         "summary": "Hệ sinh thái đặt món ăn trực tuyến: 2 app di động Flutter (Khách hàng & Shipper), Web Admin React, Node.js API và dịch vụ nhận diện AI.",
         "description": [
-          "GuGuGaGa là một hệ sinh thái thương mại điện tử ẩm thực toàn diện, kết nối khách hàng, tài xế giao hàng và chủ nhà hàng trong một quy trình vận hành khép kín và tự động.",
-          "Nền tảng tích hợp ứng dụng thị giác máy tính thông minh, cho phép nhận diện các món ăn Việt Nam qua hình ảnh để hỗ trợ tìm kiếm nhanh chóng và cá nhân hóa trải nghiệm người dùng."
+          "GuGuGaGa kết nối khách hàng, shipper và quản trị viên nhà hàng trong một luồng đặt món, từ lúc chọn món đến khi giao xong.",
+          "Một dịch vụ thị giác máy tính riêng, thiết kế cho 30 món Việt Nam, nhận diện món ăn qua hình ảnh để hỗ trợ tìm món."
         ]
       },
       "en": {
         "category": "FULL-STACK PLATFORM",
-        "summary": "Comprehensive food delivery ecosystem: 2 Flutter mobile apps (Customer & Shipper), React Admin, Node.js API, and AI vision microservice.",
+        "summary": "Food delivery platform: 2 Flutter mobile apps (Customer & Shipper), React Admin, Node.js API, and AI vision microservice.",
         "description": [
-          "GuGuGaGa is a complete multi-tier food ordering and logistics platform designed to seamlessly connect consumers, delivery couriers, and restaurant merchants in an automated workflow.",
-          "The platform embeds intelligent computer vision capabilities, allowing instant visual recognition of Vietnamese dishes to accelerate search discovery and personalize dining recommendations."
+          "GuGuGaGa connects customers, delivery drivers, and restaurant administrators in one ordering flow, from choosing a dish to delivery.",
+          "A separate computer vision service, designed for 30 Vietnamese dishes, recognizes food from photos to help customers find it."
         ]
       }
     }
