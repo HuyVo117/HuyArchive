@@ -68,3 +68,10 @@ test("draft projects and pending case studies cannot resolve to public detail ro
   assert.equal(getCaseStudyProject(data[1].slug, data), undefined);
   assert.deepEqual(getVisibleProjects([...data].reverse()).map((project) => project.displayOrder), [2, 3, 4]);
 });
+
+test("case study chapters never repeat a paragraph within a language", () => {
+  for (const project of projects) for (const locale of ["vi", "en"] as const) {
+    const paragraphs = project.caseStudy.sections.flatMap((section) => section.paragraphs[locale]);
+    assert.equal(new Set(paragraphs).size, paragraphs.length, `${project.slug}/${locale}`);
+  }
+});

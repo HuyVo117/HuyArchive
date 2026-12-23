@@ -4,7 +4,7 @@ import { localizedPath, type Locale } from "@/lib/i18n";
 import { CTAButton, MetaLabel, Tag } from "../ui";
 import { ProjectMedia } from "./ProjectMedia";
 
-export function CaseStudy({ project, locale }: { project: Project; locale: Locale }) {
+export function CaseStudy({ project, next, locale }: { project: Project; next: Project; locale: Locale }) {
   const ui = getProjectUI(locale), content = project.translations[locale];
   const formatDate = (value: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeZone: "Asia/Bangkok" }).format(new Date(value));
   const contents = [...project.caseStudy.sections.map((section) => ({ id: section.id, label: section.title[locale] })), { id: "media", label: ui.media }, { id: "credits", label: ui.contribution }, { id: "evidence", label: ui.sources }];
@@ -21,6 +21,6 @@ export function CaseStudy({ project, locale }: { project: Project; locale: Local
         <section className="case-chapter" id="credits" tabIndex={-1} aria-labelledby="credits-title"><h2 id="credits-title">{ui.contribution}</h2><p>{project.ownership.role[locale]}</p>{project.ownership.credits[locale].length > 0 && <ul>{project.ownership.credits[locale].map((credit) => <li key={credit}>{credit}</li>)}</ul>}<p className="attribution-note">{project.ownership.note[locale]}</p>{project.caseStudy.pending[locale].length > 0 && <div className="pending-confirmation"><h3>{ui.pending}</h3><ul>{project.caseStudy.pending[locale].map((item) => <li key={item}>{item}</li>)}</ul></div>}</section>
         <section className="case-chapter" id="evidence" tabIndex={-1} aria-labelledby="evidence-title"><h2 id="evidence-title">{ui.sources}</h2><p className="revision-label"><code>{project.snapshot.commit}</code></p><ul className="case-source-list">{project.sources.map((source) => <li key={source.id}><span className="sys">{source.kind}</span><a href={source.url}>{source.label}<span aria-hidden="true"> ↗</span></a></li>)}</ul><h3>{ui.timeline}</h3><ul className="evidence-timeline">{project.timeline.map((entry) => <li key={entry.date}><time dateTime={entry.date}>{formatDate(entry.date)}</time><span>{entry.label[locale]}</span></li>)}</ul><p>{project.development.note[locale]}</p></section>
       </div>
-    </div><div className="case-study-end"><CTAButton href={localizedPath(locale, "projects")} variant="secondary">{ui.back}</CTAButton></div>
+    </div><div className="case-study-end"><CTAButton href={localizedPath(locale, "projects")} variant="secondary">{ui.back}</CTAButton><CTAButton href={localizedPath(locale, `projects/${next.slug}`)}>{ui.next}: {next.title}</CTAButton></div>
   </article>;
 }

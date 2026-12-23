@@ -157,11 +157,11 @@ export const projectRecords = [
           "paragraphs": {
             "vi": [
               "Định hướng xây dựng một ứng dụng báo thức tin cậy cao trên di động, khắc phục tình trạng tắt chuông tự động hoặc bỏ lỡ lịch hẹn do quản lý pin nghiêm ngặt của hệ điều hành.",
-              "Tách biệt hoàn toàn thuật toán tính toán lịch chuông kế tiếp khỏi giao diện người dùng và platform service, tích hợp chức năng báo thức bằng video bây giờ người dùng có khả năng tùy chỉnh video yêu thích cho báo thức của mình. "
+              "Tách biệt hoàn toàn thuật toán tính toán lịch chuông kế tiếp khỏi giao diện người dùng và platform service, tích hợp chức năng báo thức bằng video bây giờ người dùng có khả năng tùy chỉnh video yêu thích cho báo thức của mình."
             ],
             "en": [
-              "AlarmRepository uses Drift/SQLite for reactive data persistence, exposing streams that automatically keep the alarm list in the UI up to date.",
-              "ChallengeFlowScreen integrates a variety of interactive wake-up challenges—including math problems, device shaking, QR code scanning, and photo-based tasks—through ChallengeFactory. These challenges encourage users to become more alert before dismissing an alarm."
+              "Wake Up set out to be a dependable mobile alarm, addressing alarms that are silenced or missed because of the operating system's strict battery management.",
+              "The logic that calculates the next alarm is kept fully separate from the UI and platform services. Users can also set a favorite video as their alarm."
             ]
           },
           "sourceIds": [
@@ -342,7 +342,38 @@ export const projectRecords = [
         "en": "Complete system featuring React frontend, FastAPI backend, and Computer Vision with Explainable AI."
       }
     },
-    "screenshots": [],
+    "coverImage": {
+      "id": "classify-screen",
+      "src": "/images/projects/ai-waste-classification-home.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "vi": "Màn hình phân loại rác: khung tải ảnh bên trái, khung kết quả nhận diện AI bên phải.",
+        "en": "Waste classification screen: image upload panel on the left, AI result panel on the right."
+      },
+      "caption": {
+        "vi": "Giao diện chạy từ mã nguồn đã ghim, chưa kết nối máy chủ AI.",
+        "en": "Interface running from the pinned source, without the AI server connected."
+      },
+      "sourceUrl": "https://github.com/giabaoqh/ai-waste-classification/blob/00d95248267dec2312047f03dc9f38d460484c1e/frontend/src/App.jsx"
+    },
+    "screenshots": [
+      {
+        "id": "classify-screen",
+        "src": "/images/projects/ai-waste-classification-home.webp",
+        "width": 1440,
+        "height": 900,
+        "alt": {
+          "vi": "Màn hình phân loại rác: khung tải ảnh bên trái, khung kết quả nhận diện AI bên phải.",
+          "en": "Waste classification screen: image upload panel on the left, AI result panel on the right."
+        },
+        "caption": {
+          "vi": "Giao diện chạy từ mã nguồn đã ghim, chưa kết nối máy chủ AI.",
+          "en": "Interface running from the pinned source, without the AI server connected."
+        },
+        "sourceUrl": "https://github.com/giabaoqh/ai-waste-classification/blob/00d95248267dec2312047f03dc9f38d460484c1e/frontend/src/App.jsx"
+      }
+    ],
     "missingAssets": {
       "vi": [
         "Ảnh chụp màn hình thực tế từ luồng tải ảnh, kết quả bản đồ nhiệt Grad-CAM và bảng điều khiển lịch sử."
@@ -867,7 +898,38 @@ export const projectRecords = [
       },
       "version": "1.0.0"
     },
-    "screenshots": [],
+    "coverImage": {
+      "id": "admin-login",
+      "src": "/images/projects/gugugaga-admin-login.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "vi": "Màn hình đăng nhập trang quản trị GuGuGaGa với ô số điện thoại và mật khẩu.",
+        "en": "GuGuGaGa admin sign-in screen with phone number and password fields."
+      },
+      "caption": {
+        "vi": "Trang đăng nhập quản trị, chạy từ mã nguồn đã ghim.",
+        "en": "Admin sign-in page running from the pinned source."
+      },
+      "sourceUrl": "https://github.com/HuyVo117/GuGuGaGa/blob/79d016784f7875f6e72a7e05df6a0f7e3ff4e585/Admin/src/pages/Login.jsx"
+    },
+    "screenshots": [
+      {
+        "id": "admin-login",
+        "src": "/images/projects/gugugaga-admin-login.webp",
+        "width": 1440,
+        "height": 900,
+        "alt": {
+          "vi": "Màn hình đăng nhập trang quản trị GuGuGaGa với ô số điện thoại và mật khẩu.",
+          "en": "GuGuGaGa admin sign-in screen with phone number and password fields."
+        },
+        "caption": {
+          "vi": "Trang đăng nhập quản trị, chạy từ mã nguồn đã ghim.",
+          "en": "Admin sign-in page running from the pinned source."
+        },
+        "sourceUrl": "https://github.com/HuyVo117/GuGuGaGa/blob/79d016784f7875f6e72a7e05df6a0f7e3ff4e585/Admin/src/pages/Login.jsx"
+      }
+    ],
     "missingAssets": {
       "vi": [
         "Ảnh chụp màn hình thực tế từ luồng đặt món khách hàng và điều hướng shipper."
