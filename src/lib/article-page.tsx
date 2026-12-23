@@ -3,6 +3,7 @@ import { blog, lab, getPublishedArticle } from "@/content/articles";
 import { localizedPath, isLocale, locales } from "./i18n";
 import { pageMetadata } from "./seo";
 import { getDictionary } from "@/content/dictionaries";
+import { sectionContent } from "@/content/sections";
 
 type ArticleProps = { params: Promise<{ locale: string; slug: string }> };
 const collections = { blog, lab };
@@ -14,7 +15,7 @@ export function createArticlePage(collection: keyof typeof collections) {
     const content = entry?.translations[locale];
     if (!content) notFound();
     const t = getDictionary(locale);
-    return <article className="route-page wrap reading-page"><nav className="breadcrumb" aria-label={locale === "vi" ? "Đường dẫn" : "Breadcrumb"}><a href={localizedPath(locale)}>{t.nav.home}</a><span aria-hidden="true">/</span><a href={localizedPath(locale, collection)}>{collection === "lab" ? "AI Lab" : "Journal"}</a></nav><h1>{content.title}</h1><time dateTime={content.publishedAt}>{new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "long", timeZone: "Asia/Bangkok" }).format(new Date(content.publishedAt))}</time><p className="article-summary">{content.summary}</p>{content.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</article>;
+    return <article className="route-page wrap reading-page"><nav className="breadcrumb" aria-label={locale === "vi" ? "Đường dẫn" : "Breadcrumb"}><a href={localizedPath(locale)}>{t.nav.home}</a><span aria-hidden="true">/</span><a href={localizedPath(locale, collection)}>{sectionContent[collection][locale].title}</a></nav><h1>{content.title}</h1><time dateTime={content.publishedAt}>{new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "long", timeZone: "Asia/Bangkok" }).format(new Date(content.publishedAt))}</time><p className="article-summary">{content.summary}</p>{content.paragraphs.map((block, index) => typeof block === "string" ? <p key={index}>{block}</p> : "heading" in block ? <h2 key={index}>{block.heading}</h2> : <pre key={index}><code>{block.code}</code></pre>)}{entry.sources && <><h2>{t.common.articleSources}</h2><ul className="article-sources">{entry.sources.map((source) => <li key={source.url}><a href={source.url}>{source.label}<span aria-hidden="true"> ↗</span></a></li>)}</ul></>}</article>;
   };
 }
 

@@ -74,7 +74,7 @@ Trên bản tĩnh, `/` chuyển tới `/vi/` bằng `public/index.html`. Static 
 - Profile/social ở `src/content/profile.ts`; bio/UI VI/EN và skill evidence ở `src/content/identity.ts`. Timeline lấy timestamp và revision từ project records, không dùng ngày release tự suy diễn. Chỉ thêm mốc học tập/công việc khi owner cung cấp dữ liệu thật.
 - Project records/credit ở `src/content/project-records.ts`; kiểu ở `project-types.ts`, runtime validation ở `project-schema.ts`, lookup/sort ở `projects.ts`. Validation chạy khi import/build. `status: draft` không resolve; case study `pending` không có detail route. Mỗi case ready cần năm section song ngữ, nguồn code ghim commit và các tham chiếu hợp lệ.
 - Dictionary homepage dùng cùng schema trong `src/content/dictionaries.ts`.
-- Blog/Lab ở `src/content/articles.ts`, kiểu `Article` trong `types.ts`. Chỉ `published` và có bản dịch locale mới resolve thành trang. Không thêm record mẫu vào production data.
+- Blog/Lab ở `src/content/articles.ts`, mỗi bài một file trong `src/content/articles/`, kiểu `Article` trong `types.ts`. Chỉ `published` và có bản dịch locale mới resolve thành trang. Không thêm record mẫu vào production data.
 - Khi có origin thật, sitemap liệt kê homepage, bốn trang identity, Projects index và các case ready đã published. Article/draft/shell khác vẫn không được liệt kê. Preview local tiếp tục noindex.
 
 ## SEO / môi trường

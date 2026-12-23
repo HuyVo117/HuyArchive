@@ -10,7 +10,7 @@ const vi = {
   notes: { label: "04 / NOTES & EXPERIMENTS", title: "AI Lab", emphasis: "& Ghi chép.", labTitle: "Không gian thử nghiệm.", labEmpty: "Chưa có thử nghiệm riêng được xuất bản tại đây. Các dự án AI hiện có nằm trong mục Dự án.", blogTitle: "Những điều được ghi lại.", blogEmpty: "Chưa có bài viết được xuất bản.", explore: "Khám phá dự án AI" },
   personal: { label: "05 / PERSONAL FREQUENCIES", title: "Ngoài", emphasis: "công việc.", intro: "Những mối quan tâm thuộc về con người phía sau màn hình.", frequencies: ["KHÁM PHÁ", "TRẢI NGHIỆM", "SỞ THÍCH"] },
   contact: { label: "06 / CONTACT", title: "Cùng tạo", emphasis: "điều tiếp theo.", intro: "Bạn muốn trao đổi về phần mềm, AI hoặc một ý tưởng mới? Hãy gửi email cho tôi.", send: "Gửi email" },
-  common: { socials: "Mạng xã hội", back: "Về trang chủ", profile: "Hồ sơ cá nhân", starter: "NỘI DUNG KHỞI ĐẦU", emptyTitle: "Chưa có nội dung được xuất bản.", emptyBody: "Nội dung sẽ được bổ sung khi có dữ liệu thật được duyệt.", notFound: "Không tìm thấy hồ sơ.", notFoundBody: "Đường dẫn này không tồn tại hoặc nội dung chưa được xuất bản.", sourceEvidence: "Nguồn README" },
+  common: { socials: "Mạng xã hội", back: "Về trang chủ", profile: "Hồ sơ cá nhân", starter: "NỘI DUNG KHỞI ĐẦU", emptyTitle: "Chưa có nội dung được xuất bản.", emptyBody: "Nội dung sẽ được bổ sung khi có dữ liệu thật được duyệt.", notFound: "Không tìm thấy hồ sơ.", notFoundBody: "Đường dẫn này không tồn tại hoặc nội dung chưa được xuất bản.", sourceEvidence: "Nguồn README", articleSources: "Mã nguồn tham chiếu" },
 };
 
 type DictionaryShape<T> = { [K in keyof T]: T[K] extends string ? string : T[K] extends readonly string[] ? readonly string[] : DictionaryShape<T[K]> };
@@ -26,7 +26,7 @@ const en: Dictionary = {
   notes: { label: "04 / NOTES & EXPERIMENTS", title: "AI Lab", emphasis: "& Journal.", labTitle: "A space to experiment.", labEmpty: "No standalone experiments have been published here yet. Current AI work is listed under Projects.", blogTitle: "Things worth recording.", blogEmpty: "No articles published yet.", explore: "Explore AI projects" },
   personal: { label: "05 / PERSONAL FREQUENCIES", title: "Beyond", emphasis: "the work.", intro: "The interests of the person behind the screen.", frequencies: ["EXPLORATION", "EXPERIENCE", "INTERESTS"] },
   contact: { label: "06 / CONTACT", title: "Let’s build", emphasis: "what’s next.", intro: "Want to talk about software, AI, or a new idea? Send me an email.", send: "Send email" },
-  common: { socials: "Social links", back: "Back to home", profile: "Personal profile", starter: "STARTER CONTENT", emptyTitle: "No published content yet.", emptyBody: "Content will be added when real, reviewed material is available.", notFound: "Case file not found.", notFoundBody: "This URL does not exist or the content has not been published.", sourceEvidence: "README source" },
+  common: { socials: "Social links", back: "Back to home", profile: "Personal profile", starter: "STARTER CONTENT", emptyTitle: "No published content yet.", emptyBody: "Content will be added when real, reviewed material is available.", notFound: "Case file not found.", notFoundBody: "This URL does not exist or the content has not been published.", sourceEvidence: "README source", articleSources: "Referenced source" },
 };
 
 export function getDictionary(locale: Locale) {

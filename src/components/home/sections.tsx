@@ -2,6 +2,7 @@ import { getDictionary } from "@/content/dictionaries";
 import { profile, interests } from "@/content/profile";
 import { identityUI, ownerRole, skillRecords, resolveSkillEvidence } from "@/content/identity";
 import { getVisibleProjects } from "@/content/projects";
+import { blog, lab, getPublishedArticles } from "@/content/articles";
 import type { Locale } from "@/lib/i18n";
 import { localizedPath } from "@/lib/i18n";
 import { CTAButton, EmptyState, MetaLabel, Section } from "../ui";
@@ -46,13 +47,20 @@ export function AboutPreview({ locale }: { locale: Locale }) {
   return <Section id="about" label={t.about.label} title={t.about.title} emphasis={t.about.emphasis} stackTitle><AboutContent locale={locale} /></Section>;
 }
 
+function ArticleList({ collection, label, locale, headingLevel }: { collection: "blog" | "lab"; label: string; locale: Locale; headingLevel: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+  return <div><MetaLabel>{label}</MetaLabel><ul className="article-index">{getPublishedArticles(collection === "blog" ? blog : lab, locale).map((entry) => <li key={entry.slug}><Heading><a href={localizedPath(locale, `${collection}/${entry.slug}`)}>{entry.translations[locale]!.title}</a></Heading><p>{entry.translations[locale]!.summary}</p></li>)}</ul></div>;
+}
+
 export function LabPreview({ locale, headingLevel = 3 }: { locale: Locale; headingLevel?: 2 | 3 }) {
   const t = getDictionary(locale);
+  if (getPublishedArticles(lab, locale).length) return <ArticleList collection="lab" label="AI LAB" locale={locale} headingLevel={headingLevel} />;
   return <EmptyState label="AI LAB" title={t.notes.labTitle} description={t.notes.labEmpty} headingLevel={headingLevel}><a href={`${localizedPath(locale)}#projects`} className="text-link">{t.notes.explore}<span aria-hidden="true">↗</span></a></EmptyState>;
 }
 
 export function BlogPreview({ locale, headingLevel = 3 }: { locale: Locale; headingLevel?: 2 | 3 }) {
   const t = getDictionary(locale);
+  if (getPublishedArticles(blog, locale).length) return <ArticleList collection="blog" label="JOURNAL" locale={locale} headingLevel={headingLevel} />;
   return <EmptyState label="JOURNAL" title={t.notes.blogTitle} description={t.notes.blogEmpty} headingLevel={headingLevel} />;
 }
 

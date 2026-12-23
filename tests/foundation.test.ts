@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { isLocale, localizedPath, switchLocalePath } from "../src/lib/i18n.ts";
-import { getPublishedArticle, getPublishedArticles } from "../src/content/articles.ts";
+import { blog, lab, getPublishedArticle, getPublishedArticles } from "../src/content/articles.ts";
 import { getProject, getVisibleProjects } from "../src/content/projects.ts";
 import { getDictionary } from "../src/content/dictionaries.ts";
 import { getSiteOrigin, pageMetadata } from "../src/lib/seo.ts";
@@ -67,4 +67,12 @@ test("local preview is noindex and translated metadata never invents an EN page"
     const shell = pageMetadata("en", "timeline", "Timeline", "No entries");
     assert.deepEqual(shell.robots, { index: false, follow: false });
   } finally { if (previous === undefined) delete process.env.SITE_URL; else process.env.SITE_URL = previous; }
+});
+
+test("every article has matching VI/EN structure and pinned source links", () => {
+  for (const entry of [...blog, ...lab]) {
+    const { vi, en } = entry.translations;
+    if (vi && en) assert.deepEqual(vi.paragraphs.map((block) => typeof block === "string" ? "text" : Object.keys(block)[0]), en.paragraphs.map((block) => typeof block === "string" ? "text" : Object.keys(block)[0]), entry.slug);
+    for (const source of entry.sources ?? []) assert.match(source.url, /^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/[0-9a-f]{40}\//, entry.slug);
+  }
 });

@@ -31,7 +31,8 @@ Hoàn thành khi web chạy bản mới, 20 URL trong sitemap đều trả 200 v
 
 - [ ] Mốc học tập và công việc cho Timeline. Cần owner cung cấp ngày.
 - [ ] CV tiếng Việt và tiếng Anh dạng PDF, nút tải ở trang Hồ sơ. Cần owner cung cấp file.
-- [ ] Hai bài viết đầu cho Ghi chép, dựa trên mã nguồn có thật. Đề xuất: cách `NextAlarmCalculator` tính lần chuông kế tiếp; hàng đợi hợp nhất bóng trong Merge Ball. Owner duyệt trước khi xuất bản.
+- [x] Khung bài viết: tiêu đề mục, đoạn mã, nguồn tham chiếu; bài đã xuất bản tự hiện ở trang chủ, trang Ghi chép và sitemap.
+- [ ] Hai bài viết đầu đã viết xong ở dạng nháp trong `src/content/articles/`. Owner duyệt, rồi đổi `status` thành `published`.
 - [ ] Cho đến khi có bài: cân nhắc ẩn mục "AI Lab & Ghi chép" đang trống trên trang chủ.
 
 ## Task 08: Vận hành
