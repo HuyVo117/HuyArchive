@@ -2,6 +2,9 @@
 
 Tài liệu hướng dẫn chi tiết dành cho chủ sở hữu dự án (**Võ Nhật Huy** / `HuyVo117`) để kích hoạt triển khai tự động lên GitHub Pages với tên miền tùy chỉnh `congtytnhhthachbo.site`.
 
+> [!WARNING]
+> Phương án này không còn dùng. Web đang chạy trên homeserver; xem mục Deploy trong `README.md`. Đổi DNS theo mục 2 sẽ ngắt web đang chạy.
+
 ---
 
 ## 1. Tổng quan Kiến trúc Triển khai

@@ -10,15 +10,14 @@ Cập nhật: 23/12/2026. Thứ tự ưu tiên: đưa site lên mạng, làm dà
 - [x] Ảnh chia sẻ 1200×630 cho mạng xã hội; dữ liệu có cấu trúc `Person` trên trang chủ.
 - [x] Nút "Dự án kế tiếp" cuối mỗi case study; lưới dự án không còn ô trống; số thứ tự mục Liên hệ.
 
-## Task 05: Deploy lần đầu (chờ owner)
+## Task 05: Deploy lên homeserver (chờ owner)
 
-- [ ] Mở khóa thanh toán của tài khoản GitHub.
-- [ ] Settings > Pages: Source là GitHub Actions, custom domain `congtytnhhthachbo.site`.
-- [ ] Cloudflare: tên miền gốc trỏ về 4 IP của GitHub Pages, để DNS only.
-- [ ] Chạy workflow, kiểm tra theo mục 5 của `DEPLOYMENT_GUIDE.md`, bật Enforce HTTPS.
+- [ ] Làm rõ bản `52a669e` đang chạy: commit này không có trên GitHub, cần đối chiếu để không mất nội dung.
+- [ ] Chạy `scripts/deploy-homeserver.sh`, đọc phần so sánh rồi xác nhận.
+- [ ] Sửa `www`: đang trỏ `huyvo117.github.io`, cần chuyển sang Cloudflare Tunnel.
 - [ ] Gửi sitemap trong Google Search Console.
 
-Hoàn thành khi `https://congtytnhhthachbo.site/vi/` mở được bằng HTTPS và 20 URL trong sitemap đều trả 200.
+Hoàn thành khi web chạy bản mới, 20 URL trong sitemap đều trả 200 và `/downloads/` vẫn mở được.
 
 ## Task 06: Bằng chứng dự án
 
@@ -37,8 +36,8 @@ Hoàn thành khi `https://congtytnhhthachbo.site/vi/` mở được bằng HTTPS
 
 ## Task 08: Vận hành
 
-- [ ] Bật tự động deploy khi push lên `master`, sau khi lần deploy đầu ổn định.
-- [ ] Chạy kiểm tra chất lượng trên mỗi pull request.
+- [ ] Chạy kiểm tra chất lượng trên mỗi pull request (cần mở khóa thanh toán GitHub).
+- [ ] Quyết định bỏ hay giữ workflow GitHub Pages.
 - [ ] Bản chơi thử Merge Ball trên web, nếu bản build Flutter web chạy mượt.
 
 Không đưa vào kế hoạch: CMS, đăng nhập, database, form gửi liên hệ. Site tĩnh chưa cần chúng, và mỗi thứ đều thêm chi phí bảo trì.

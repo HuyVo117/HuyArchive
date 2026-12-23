@@ -2,7 +2,7 @@
 
 Portfolio Võ Nhật Huy, song ngữ VI/EN. Next.js 16 App Router (static export), TypeScript, Tailwind CSS. Thiết kế tham chiếu bản 00B trong `design/`.
 
-**Trạng thái:** Task 03 đã xong phần mã nguồn: site xuất ra file tĩnh trong `out/`, có SEO, sitemap và workflow deploy lên GitHub Pages với tên miền `congtytnhhthachbo.site`. Workflow chỉ chạy khi bấm tay và chưa có lần deploy nào thành công; xem mục [Deploy](#deploy).
+**Trạng thái:** Task 04 đã xong phần mã nguồn. Site xuất ra file tĩnh trong `out/`. Web `https://congtytnhhthachbo.site` chạy trên homeserver (Caddy sau Cloudflare Tunnel), **không** chạy trên GitHub Pages; xem mục [Deploy](#deploy).
 
 **Còn chờ owner:** ảnh chụp màn hình Wake Up và Merge Ball Game, mốc học tập/công việc cho Timeline, xác nhận credit. Kế hoạch tiếp theo: `docs/ROADMAP.md`. Báo cáo từng giai đoạn nằm trong `docs/`.
 
@@ -67,7 +67,7 @@ Tất cả route chính có prefix `/vi` hoặc `/en`:
 | `/gallery` | Ảnh ngoài trời do chủ sở hữu cung cấp |
 | `/contact` | Email/mailto/copy có fallback và 3 social links thật |
 
-Trên bản tĩnh, `/` chuyển tới `/vi/` bằng `public/index.html`. Đường dẫn không prefix như `/about` chỉ chuyển hướng khi chạy `npm run dev`; trên GitHub Pages chúng trả 404, vì static export không áp dụng `redirects`. Locale lạ, route lạ và slug không có dữ liệu trả404. Điều hướng header trên homepage đi tới anchor; trên các trang riêng đi tới section route. Language switch giữ pathname/slug/query/hash khi JavaScript hoạt động; link HTML vẫn dẫn tới route tương ứng khi tắt JS.
+Trên bản tĩnh, `/` chuyển tới `/vi/` bằng `public/index.html`. Static export không áp dụng `redirects`, nên trên homeserver Caddy lo việc chuyển đường dẫn không prefix như `/about` sang bản VI. Locale lạ, route lạ và slug không có dữ liệu trả404. Điều hướng header trên homepage đi tới anchor; trên các trang riêng đi tới section route. Language switch giữ pathname/slug/query/hash khi JavaScript hoạt động; link HTML vẫn dẫn tới route tương ứng khi tắt JS.
 
 ## Thêm nội dung
 
@@ -79,12 +79,23 @@ Trên bản tĩnh, `/` chuyển tới `/vi/` bằng `public/index.html`. Đườ
 
 ## SEO / môi trường
 
-Khi build không có `SITE_URL`: tất cả metadata `noindex`, robots `Disallow: /`, sitemap rỗng. Workflow deploy đặt `SITE_URL=https://congtytnhhthachbo.site`. Đây là biến build-time: thay đổi cần build lại. Sitemap có 20 URL (10 trang × 2 ngôn ngữ), đều có dấu `/` ở cuối để khớp canonical. Lab, Blog, Gaming và Gallery vẫn `noindex` kể cả khi đặt origin.
+Khi build không có `SITE_URL`: tất cả metadata `noindex`, robots `Disallow: /`, sitemap rỗng. Bản deploy phải build với `SITE_URL=https://congtytnhhthachbo.site`; script deploy từ chối bản thiếu biến này. Đây là biến build-time: thay đổi cần build lại. Sitemap có 20 URL (10 trang × 2 ngôn ngữ), đều có dấu `/` ở cuối để khớp canonical. Lab, Blog, Gaming và Gallery vẫn `noindex` kể cả khi đặt origin.
 
 Ảnh cá nhân có quyền riêng tư: chỉ deploy khi owner đồng ý. Grading/crop nằm trong CSS theo00B; source byte-identical được giữ trong `public/images/`. Không có WebGL, CMS, analytics, backend form hoặc GitHub live sync.
 
 ## Deploy
 
-Vào tab **Actions**, chọn **Deploy HUY // ARCHIVE to GitHub Pages**, bấm **Run workflow**. Push không tự deploy. Các bước DNS, bật Pages và xử lý lỗi nằm trong `docs/DEPLOYMENT_GUIDE.md`.
+Trên máy có alias SSH `homeserver`:
+
+```sh
+SITE_URL=https://congtytnhhthachbo.site npm run build
+v=$(git rev-parse --short HEAD)
+tar -czf "huyarchive-$v.tar.gz" -C out .
+scripts/deploy-homeserver.sh "huyarchive-$v.tar.gz"
+```
+
+Script chép bản mới vào `/opt/huyarchive/releases/<commit>`, cho xem phần chữ sẽ mất so với bản đang chạy, hỏi xác nhận, rồi mới chuyển. Kiểm tra sau khi chuyển mà lỗi thì tự quay lại bản cũ.
+
+Không đổi DNS của tên miền gốc sang GitHub Pages: việc đó sẽ ngắt web trên homeserver. Workflow `deploy.yml` và `docs/DEPLOYMENT_GUIDE.md` thuộc phương án GitHub Pages cũ.
 
 Quyết định kỹ thuật và phạm vi kiểm thử: `docs/ARCHITECTURE.md`, `docs/M1_NOTES.md`, `docs/TASK_03_REPORT.md`. Kiểm thử trên trình duyệt: `scripts/qa/README.md`.
