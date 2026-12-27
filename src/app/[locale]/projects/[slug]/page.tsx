@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getCaseStudyProject, getVisibleProjects } from "@/content/projects";
+import { imageSrc } from "@/components/projects/ProjectMedia";
 import { CaseStudy } from "@/components/projects/CaseStudy";
 import { isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: Props) {
   const project = getCaseStudyProject(slug);
   if (!project) notFound();
   const metadata = pageMetadata(locale, `projects/${slug}`, project.title, project.translations[locale].summary, true);
-  if (metadata.openGraph && project.coverImage) metadata.openGraph = { ...metadata.openGraph, images: [{ url: project.coverImage.src, alt: project.coverImage.alt[locale], width: project.coverImage.width, height: project.coverImage.height }] };
+  if (metadata.openGraph && project.coverImage) metadata.openGraph = { ...metadata.openGraph, images: [{ url: imageSrc(project.coverImage, locale), alt: project.coverImage.alt[locale], width: project.coverImage.width, height: project.coverImage.height }] };
   return metadata;
 }
 export default async function Page({ params }: Props) {

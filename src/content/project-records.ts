@@ -52,7 +52,40 @@ export const projectRecords = [
       },
       "version": "0.7.0+3"
     },
-    "screenshots": [],
+    "coverImage": {
+      "id": "alarm-flow",
+      "src": "/images/projects/wake-up-flow-vi.webp",
+      "srcEn": "/images/projects/wake-up-flow-en.webp",
+      "width": 1200,
+      "height": 810,
+      "alt": {
+        "vi": "Sơ đồ sáu bước của Wake Up: đặt báo thức, tính lần kêu tới, lên lịch, chuông reo, làm thử thách, tắt chuông.",
+        "en": "Six steps of Wake Up: set the alarm, find the next ring, schedule it, it rings, do the challenge, alarm stops."
+      },
+      "caption": {
+        "vi": "Sơ đồ vẽ theo mã nguồn đã ghim, không phải ảnh chụp ứng dụng.",
+        "en": "Diagram drawn from the pinned source, not an app screenshot."
+      },
+      "sourceUrl": "https://github.com/HuyVo117/Alarm-Clock-/blob/d60eee4c06776ce9d1ed5b68d895f6dd50932a0a/wake_up/lib/features/challenges/presentation/challenge_flow_screen.dart"
+    },
+    "screenshots": [
+      {
+        "id": "alarm-flow",
+        "src": "/images/projects/wake-up-flow-vi.webp",
+        "srcEn": "/images/projects/wake-up-flow-en.webp",
+        "width": 1200,
+        "height": 810,
+        "alt": {
+          "vi": "Sơ đồ sáu bước của Wake Up: đặt báo thức, tính lần kêu tới, lên lịch, chuông reo, làm thử thách, tắt chuông.",
+          "en": "Six steps of Wake Up: set the alarm, find the next ring, schedule it, it rings, do the challenge, alarm stops."
+        },
+        "caption": {
+          "vi": "Sơ đồ vẽ theo mã nguồn đã ghim, không phải ảnh chụp ứng dụng.",
+          "en": "Diagram drawn from the pinned source, not an app screenshot."
+        },
+        "sourceUrl": "https://github.com/HuyVo117/Alarm-Clock-/blob/d60eee4c06776ce9d1ed5b68d895f6dd50932a0a/wake_up/lib/features/challenges/presentation/challenge_flow_screen.dart"
+      }
+    ],
     "missingAssets": {
       "vi": [
         "Ảnh chụp màn hình thực tế từ luồng báo thức và các thử thách thức dậy."
@@ -635,7 +668,38 @@ export const projectRecords = [
       },
       "version": "1.0.0+1"
     },
-    "screenshots": [],
+    "coverImage": {
+      "id": "ball-levels",
+      "src": "/images/projects/merge-ball-levels.webp",
+      "width": 1200,
+      "height": 760,
+      "alt": {
+        "vi": "Bên trái là một ván Merge Ball đang chơi; bên phải là 11 cấp bóng từ Cherry đến Watermelon, vẽ đúng tỉ lệ.",
+        "en": "A Merge Ball game in progress on the left; the 11 ball levels from Cherry to Watermelon, drawn to scale, on the right."
+      },
+      "caption": {
+        "vi": "Ván chơi chụp từ bản chơi thử trên website này. Kích thước và màu 11 cấp bóng lấy từ mã gốc.",
+        "en": "The game was captured from the playable version on this site. Sizes and colours of the 11 levels come from the original code."
+      },
+      "sourceUrl": "https://github.com/HuyVo117/MergeBallGame/blob/2b15d264a878945d532571cc1fd279771a4c8e47/merge_ball/lib/game/config/game_config.dart"
+    },
+    "screenshots": [
+      {
+        "id": "ball-levels",
+        "src": "/images/projects/merge-ball-levels.webp",
+        "width": 1200,
+        "height": 760,
+        "alt": {
+          "vi": "Bên trái là một ván Merge Ball đang chơi; bên phải là 11 cấp bóng từ Cherry đến Watermelon, vẽ đúng tỉ lệ.",
+          "en": "A Merge Ball game in progress on the left; the 11 ball levels from Cherry to Watermelon, drawn to scale, on the right."
+        },
+        "caption": {
+          "vi": "Ván chơi chụp từ bản chơi thử trên website này. Kích thước và màu 11 cấp bóng lấy từ mã gốc.",
+          "en": "The game was captured from the playable version on this site. Sizes and colours of the 11 levels come from the original code."
+        },
+        "sourceUrl": "https://github.com/HuyVo117/MergeBallGame/blob/2b15d264a878945d532571cc1fd279771a4c8e47/merge_ball/lib/game/config/game_config.dart"
+      }
+    ],
     "missingAssets": {
       "vi": [
         "Ảnh chụp màn hình thực tế của gameplay, bảng điểm số và giao diện game over."
@@ -900,21 +964,52 @@ export const projectRecords = [
       "version": "1.0.0"
     },
     "coverImage": {
-      "id": "admin-login",
-      "src": "/images/projects/gugugaga-admin-login.webp",
+      "id": "admin-products",
+      "src": "/images/projects/gugugaga-admin-products.webp",
       "width": 1440,
       "height": 900,
       "alt": {
-        "vi": "Màn hình đăng nhập trang quản trị GuGuGaGa với ô số điện thoại và mật khẩu.",
-        "en": "GuGuGaGa admin sign-in screen with phone number and password fields."
+        "vi": "Trang quản trị GuGuGaGa: danh sách món ăn với tên, danh mục và giá.",
+        "en": "GuGuGaGa admin panel: the dish list with name, category and price."
       },
       "caption": {
-        "vi": "Trang đăng nhập quản trị, chạy từ mã nguồn đã ghim.",
-        "en": "Admin sign-in page running from the pinned source."
+        "vi": "Trang quản trị chạy từ mã nguồn đã ghim, hiển thị dữ liệu mẫu của repo, chưa kết nối máy chủ.",
+        "en": "Admin panel running from the pinned source with the repository's sample data, without the backend connected."
       },
-      "sourceUrl": "https://github.com/HuyVo117/GuGuGaGa/blob/79d016784f7875f6e72a7e05df6a0f7e3ff4e585/Admin/src/pages/Login.jsx"
+      "sourceUrl": "https://github.com/HuyVo117/GuGuGaGa/blob/79d016784f7875f6e72a7e05df6a0f7e3ff4e585/Admin/src/pages/Products.jsx"
     },
     "screenshots": [
+      {
+        "id": "admin-products",
+        "src": "/images/projects/gugugaga-admin-products.webp",
+        "width": 1440,
+        "height": 900,
+        "alt": {
+          "vi": "Trang quản trị GuGuGaGa: danh sách món ăn với tên, danh mục và giá.",
+          "en": "GuGuGaGa admin panel: the dish list with name, category and price."
+        },
+        "caption": {
+          "vi": "Trang quản trị chạy từ mã nguồn đã ghim, hiển thị dữ liệu mẫu của repo, chưa kết nối máy chủ.",
+          "en": "Admin panel running from the pinned source with the repository's sample data, without the backend connected."
+        },
+        "sourceUrl": "https://github.com/HuyVo117/GuGuGaGa/blob/79d016784f7875f6e72a7e05df6a0f7e3ff4e585/Admin/src/pages/Products.jsx"
+      },
+      {
+        "id": "order-flow",
+        "src": "/images/projects/gugugaga-flow-vi.webp",
+        "srcEn": "/images/projects/gugugaga-flow-en.webp",
+        "width": 1200,
+        "height": 810,
+        "alt": {
+          "vi": "Sơ đồ sáu bước của một đơn hàng: tìm món, đặt món, thanh toán, điều phối, giao hàng, theo dõi.",
+          "en": "Six steps of an order: find a dish, order, pay, dispatch, deliver, track."
+        },
+        "caption": {
+          "vi": "Sơ đồ vẽ theo mã nguồn đã ghim.",
+          "en": "Diagram drawn from the pinned source."
+        },
+        "sourceUrl": "https://github.com/HuyVo117/GuGuGaGa/blob/79d016784f7875f6e72a7e05df6a0f7e3ff4e585/Backend/src/services/order.service.js"
+      },
       {
         "id": "admin-login",
         "src": "/images/projects/gugugaga-admin-login.webp",

@@ -10,6 +10,8 @@ export interface ProjectSource {
 export interface ProjectImage {
   id: string;
   src: string;
+  /** English version of a drawing that contains text. */
+  srcEn?: string;
   width: number;
   height: number;
   alt: Localized<string>;

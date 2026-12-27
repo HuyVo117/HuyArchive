@@ -47,8 +47,7 @@ function url(value: unknown, path: string, github = false) {
 }
 function image(value: unknown, path: string) {
   const media = object(value, path); text(media.id, `${path}.id`);
-  const src = text(media.src, `${path}.src`);
-  if (!/^\/images\/projects\/[a-z0-9/_-]+\.(png|jpe?g|webp)$/.test(src)) fail(`${path}.src`, "expected local project image path");
+  for (const key of media.srcEn === undefined ? ["src"] : ["src", "srcEn"]) if (!/^\/images\/projects\/[a-z0-9/_-]+\.(png|jpe?g|webp)$/.test(text(media[key], `${path}.${key}`))) fail(`${path}.${key}`, "expected local project image path");
   integer(media.width, `${path}.width`, 1); integer(media.height, `${path}.height`, 1);
   localized(media.alt, `${path}.alt`); localized(media.caption, `${path}.caption`); url(media.sourceUrl, `${path}.sourceUrl`, true);
 }

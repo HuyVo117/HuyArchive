@@ -22,7 +22,7 @@ Hoàn thành khi web chạy bản mới, mọi URL trong sitemap đều trả 20
 ## Task 06: Bằng chứng dự án
 
 - [ ] Wake Up: 3 đến 4 ảnh (danh sách báo thức, màn hình đang reo, một thử thách). Cần owner chụp.
-- [ ] Merge Ball Game: ảnh gameplay và game over. Cần owner chụp.
+- [ ] Merge Ball Game: ảnh gameplay và game over từ app thật. Tạm dùng ảnh bản chơi thử trên web. Cần owner chụp.
 - [ ] AI Waste Classification: ảnh kết quả nhận diện và Grad-CAM. Cần checkpoint mô hình hoặc owner chụp.
 - [ ] GuGuGaGa: ảnh app khách hàng và shipper. Cần owner chụp.
 - [x] Đối chiếu nội dung bốn dự án với mã nguồn đã ghim; bỏ câu không chứng minh được, sửa chỗ sai (GuGuGaGa dùng Firestore, không dùng Prisma hay FCM).
