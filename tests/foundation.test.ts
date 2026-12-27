@@ -38,7 +38,7 @@ test("project lookup never substitutes an unknown slug with a real project", () 
   const visible = getVisibleProjects();
   assert.equal(new Set(visible.map((entry) => entry.slug)).size, visible.length);
   const team = visible.find((entry) => entry.ownership.kind === "team")!;
-  assert.equal(team.ownership.repositoryOwner, "giabaoqh");
+  assert.equal(team.ownership.repositoryOwner, "HuyVo117");
   for (const locale of ["vi", "en"] as const) assert.equal(team.ownership.credits[locale].length, 2);
 });
 

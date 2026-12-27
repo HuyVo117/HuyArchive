@@ -323,7 +323,7 @@ export const projectRecords = [
   {
     "id": "CF-02",
     "slug": "ai-waste-classification",
-    "title": "AI Waste Classification",
+    "title": "Waste AI Đà Nẵng",
     "category": "ai",
     "technologies": [
       "React",
@@ -331,6 +331,7 @@ export const projectRecords = [
       "JavaScript",
       "FastAPI",
       "PyTorch",
+      "YOLO",
       "SQLite"
     ],
     "status": "published",
@@ -338,7 +339,7 @@ export const projectRecords = [
     "displayOrder": 2,
     "ownership": {
       "kind": "team",
-      "repositoryOwner": "giabaoqh",
+      "repositoryOwner": "HuyVo117",
       "attribution": "readme",
       "role": {
         "vi": "Team Lead — AI Solution & Technical Strategy",
@@ -355,15 +356,15 @@ export const projectRecords = [
         ]
       },
       "note": {
-        "vi": "Đồ án nhóm trong repository của giabaoqh. Huy đảm nhiệm vai trò Team Lead: định hướng giải pháp AI, đề xuất cải tiến kỹ thuật, review kiến trúc và điều phối tích hợp hệ thống.",
-        "en": "Team project in giabaoqh’s repository. Huy served as Team Lead: steering AI strategy, proposing technical improvements, reviewing architecture, and coordinating cross-stack integration."
+        "vi": "Đồ án nhóm. Từ ngày 5/12/2026 dự án phát triển tại repository của HuyVo117; repository cũ của giabaoqh chỉ còn để xem lịch sử. Huy là Team Lead: điều phối nhóm, review và tích hợp hệ thống.",
+        "en": "Team project. Since 5 December 2026 it has been developed in HuyVo117’s repository; the earlier giabaoqh repository is kept as read-only history. Huy is Team Lead: coordinating the team, reviewing, and integrating the system."
       }
     },
-    "githubUrl": "https://github.com/giabaoqh/ai-waste-classification",
+    "githubUrl": "https://github.com/HuyVo117/waste-ai-danang",
     "snapshot": {
-      "commit": "00d95248267dec2312047f03dc9f38d460484c1e",
-      "reviewedAt": "2026-11-13",
-      "lastCommitAt": "2026-10-30T18:59:25Z",
+      "commit": "ef7d56ccc8c1211deb5456125d8d74dd704b5e7e",
+      "reviewedAt": "2026-12-27",
+      "lastCommitAt": "2026-12-17T09:55:57Z",
       "runtimeTested": false,
       "visibility": "public",
       "fork": false
@@ -371,56 +372,86 @@ export const projectRecords = [
     "development": {
       "state": "implementation-present",
       "note": {
-        "vi": "Hệ thống hoàn chỉnh với frontend React, backend FastAPI và mô hình Computer Vision kèm Explainable AI.",
-        "en": "Complete system featuring React frontend, FastAPI backend, and Computer Vision with Explainable AI."
+        "vi": "Ứng dụng web đã hoàn chỉnh cho buổi bảo vệ đồ án. Trọng số mô hình và dữ liệu không nằm trong repository công khai.",
+        "en": "The web app is complete for the project defence. Model weights and datasets are not in the public repository."
       }
     },
     "coverImage": {
-      "id": "classify-screen",
-      "src": "/images/projects/ai-waste-classification-home.webp",
-      "width": 1440,
-      "height": 900,
+      "id": "detection-result",
+      "src": "/images/projects/waste-ai-danang-result.webp",
+      "width": 1262,
+      "height": 1110,
       "alt": {
-        "vi": "Màn hình phân loại rác: khung tải ảnh bên trái, khung kết quả nhận diện AI bên phải.",
-        "en": "Waste classification screen: image upload panel on the left, AI result panel on the right."
+        "vi": "Kết quả phân loại: ứng dụng khoanh túi nhựa và thùng carton trong ảnh, bên phải hỏi vật có dính thức ăn không.",
+        "en": "Classification result: the app outlines a plastic bag and a carton in the photo and asks on the right whether each is food-soiled."
       },
       "caption": {
-        "vi": "Giao diện chạy từ mã nguồn đã ghim, chưa kết nối máy chủ AI.",
-        "en": "Interface running from the pinned source, without the AI server connected."
+        "vi": "Màn hình thật của ứng dụng, lấy từ báo cáo đồ án. Vật chưa chắc thì ứng dụng hỏi lại trước khi chỉ thùng.",
+        "en": "Real app screen from the project report. When unsure, the app asks before naming a bin."
       },
-      "sourceUrl": "https://github.com/giabaoqh/ai-waste-classification/blob/00d95248267dec2312047f03dc9f38d460484c1e/frontend/src/App.jsx"
+      "sourceUrl": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/docs/report/figures/ss_d_classify_result.jpg"
     },
     "screenshots": [
       {
-        "id": "classify-screen",
-        "src": "/images/projects/ai-waste-classification-home.webp",
-        "width": 1440,
-        "height": 900,
+        "id": "detection-result",
+        "src": "/images/projects/waste-ai-danang-result.webp",
+        "width": 1262,
+        "height": 1110,
         "alt": {
-          "vi": "Màn hình phân loại rác: khung tải ảnh bên trái, khung kết quả nhận diện AI bên phải.",
-          "en": "Waste classification screen: image upload panel on the left, AI result panel on the right."
+          "vi": "Kết quả phân loại: ứng dụng khoanh túi nhựa và thùng carton trong ảnh, bên phải hỏi vật có dính thức ăn không.",
+          "en": "Classification result: the app outlines a plastic bag and a carton in the photo and asks on the right whether each is food-soiled."
         },
         "caption": {
-          "vi": "Giao diện chạy từ mã nguồn đã ghim, chưa kết nối máy chủ AI.",
-          "en": "Interface running from the pinned source, without the AI server connected."
+          "vi": "Màn hình thật của ứng dụng, lấy từ báo cáo đồ án. Vật chưa chắc thì ứng dụng hỏi lại trước khi chỉ thùng.",
+          "en": "Real app screen from the project report. When unsure, the app asks before naming a bin."
         },
-        "sourceUrl": "https://github.com/giabaoqh/ai-waste-classification/blob/00d95248267dec2312047f03dc9f38d460484c1e/frontend/src/App.jsx"
+        "sourceUrl": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/docs/report/figures/ss_d_classify_result.jpg"
+      },
+      {
+        "id": "phone-flow",
+        "src": "/images/projects/waste-ai-danang-phone.webp",
+        "width": 1420,
+        "height": 940,
+        "alt": {
+          "vi": "Ba màn hình điện thoại: chai nhựa bỏ được ngay, cảnh báo pin phải giữ riêng, biểu mẫu báo điểm rác có bản đồ Đà Nẵng.",
+          "en": "Three phone screens: a plastic bottle ready to bin, a battery warning to keep it separate, and a litter report form with a map of Da Nang."
+        },
+        "caption": {
+          "vi": "Trên điện thoại: chỉ thùng, cảnh báo pin, báo điểm rác. Ảnh pin: Eric.Ray, CC BY 2.0. Bản đồ: © OpenStreetMap.",
+          "en": "On a phone: naming the bin, warning about batteries, reporting litter. Battery photo: Eric.Ray, CC BY 2.0. Map: © OpenStreetMap."
+        },
+        "sourceUrl": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/docs/report/figures/ss_m_classify_mid.png"
+      },
+      {
+        "id": "litter-map",
+        "src": "/images/projects/waste-ai-danang-map.webp",
+        "width": 1280,
+        "height": 790,
+        "alt": {
+          "vi": "Bản đồ điểm rác ở Đà Nẵng, bên phải là khung gửi phản ánh.",
+          "en": "Litter map of Da Nang with the report form on the right."
+        },
+        "caption": {
+          "vi": "Bản đồ điểm rác. Các điểm đang hiện là dữ liệu chạy thử. Bản đồ: © OpenStreetMap.",
+          "en": "Litter map. The points shown are test data. Map: © OpenStreetMap."
+        },
+        "sourceUrl": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/docs/report/figures/ss_d_map.jpg"
       }
     ],
     "missingAssets": {
       "vi": [
-        "Ảnh chụp màn hình thực tế từ luồng tải ảnh, kết quả bản đồ nhiệt Grad-CAM và bảng điều khiển lịch sử."
+        "Ảnh thử nghiệm chụp tại Đà Nẵng."
       ],
       "en": [
-        "Live captures of the image upload workflow, Grad-CAM heatmaps, and the history analytics dashboard."
+        "Test photos taken in Da Nang."
       ]
     },
     "timeline": [
       {
-        "date": "2026-10-30T18:59:25Z",
+        "date": "2026-12-17T09:55:57Z",
         "label": {
-          "vi": "Cột mốc hoàn thiện hệ thống phân loại rác thải, tích hợp Grad-CAM và API backend",
-          "en": "Completion of waste classification system with Grad-CAM and backend APIs"
+          "vi": "Chốt mô hình demo và hoàn thành báo cáo đồ án",
+          "en": "Demo model frozen and project report completed"
         },
         "sourceId": "revision"
       }
@@ -428,51 +459,75 @@ export const projectRecords = [
     "sources": [
       {
         "id": "revision",
-        "label": "Public commit / 00d9524",
+        "label": "Public commit / ef7d56c",
         "kind": "revision",
-        "url": "https://github.com/giabaoqh/ai-waste-classification/commit/00d95248267dec2312047f03dc9f38d460484c1e"
+        "url": "https://github.com/HuyVo117/waste-ai-danang/commit/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e"
       },
       {
         "id": "readme",
         "label": "README.md",
         "kind": "readme",
-        "url": "https://github.com/giabaoqh/ai-waste-classification/blob/00d95248267dec2312047f03dc9f38d460484c1e/README.md"
+        "url": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/README.md"
+      },
+      {
+        "id": "report",
+        "label": "docs/report/BAO_CAO_DO_AN.md",
+        "kind": "readme",
+        "url": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/docs/report/BAO_CAO_DO_AN.md"
+      },
+      {
+        "id": "decisions",
+        "label": "docs/DECISIONS.md",
+        "kind": "readme",
+        "url": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/docs/DECISIONS.md"
       },
       {
         "id": "frontend",
-        "label": "frontend/src/App.jsx",
+        "label": "frontend/src/demo/ClassifyPage.jsx",
         "kind": "code",
-        "url": "https://github.com/giabaoqh/ai-waste-classification/blob/00d95248267dec2312047f03dc9f38d460484c1e/frontend/src/App.jsx"
+        "url": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/frontend/src/demo/ClassifyPage.jsx"
       },
       {
         "id": "manifest",
         "label": "frontend/package.json",
         "kind": "manifest",
-        "url": "https://github.com/giabaoqh/ai-waste-classification/blob/00d95248267dec2312047f03dc9f38d460484c1e/frontend/package.json"
+        "url": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/frontend/package.json"
       },
       {
         "id": "api",
         "label": "backend/app/main.py",
         "kind": "code",
-        "url": "https://github.com/giabaoqh/ai-waste-classification/blob/00d95248267dec2312047f03dc9f38d460484c1e/backend/app/main.py"
+        "url": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/backend/app/main.py"
       },
       {
         "id": "database",
         "label": "backend/app/database.py",
         "kind": "code",
-        "url": "https://github.com/giabaoqh/ai-waste-classification/blob/00d95248267dec2312047f03dc9f38d460484c1e/backend/app/database.py"
-      },
-      {
-        "id": "gradcam",
-        "label": "backend/app/gradcam.py",
-        "kind": "code",
-        "url": "https://github.com/giabaoqh/ai-waste-classification/blob/00d95248267dec2312047f03dc9f38d460484c1e/backend/app/gradcam.py"
+        "url": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/backend/app/database.py"
       },
       {
         "id": "detector",
-        "label": "backend/app/detector.py",
+        "label": "backend/app/yolo_detector.py",
         "kind": "code",
-        "url": "https://github.com/giabaoqh/ai-waste-classification/blob/00d95248267dec2312047f03dc9f38d460484c1e/backend/app/detector.py"
+        "url": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/backend/app/yolo_detector.py"
+      },
+      {
+        "id": "decision",
+        "label": "backend/app/decision_engine.py",
+        "kind": "code",
+        "url": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/backend/app/decision_engine.py"
+      },
+      {
+        "id": "cities",
+        "label": "backend/app/city_rules.py",
+        "kind": "code",
+        "url": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/backend/app/city_rules.py"
+      },
+      {
+        "id": "training",
+        "label": "scripts/train_yolo_pilot.py",
+        "kind": "code",
+        "url": "https://github.com/HuyVo117/waste-ai-danang/blob/ef7d56ccc8c1211deb5456125d8d74dd704b5e7e/scripts/train_yolo_pilot.py"
       }
     ],
     "caseStudy": {
@@ -481,140 +536,138 @@ export const projectRecords = [
         {
           "id": "objective",
           "title": {
-            "vi": "Tầm nhìn giải pháp & Vai trò điều phối",
-            "en": "Problem Context & Leadership Role"
+            "vi": "Bài toán & Vai trò của tôi",
+            "en": "Problem & My Role"
           },
           "paragraphs": {
             "vi": [
-              "Dẫn dắt định hướng xây dựng giải pháp phân loại rác tự động nhằm nâng cao ý thức phân loại tại nguồn, kết nối công nghệ AI hiện đại với bài toán môi trường thực tế.",
-              "Điều phối nhóm chọn mô hình thị giác máy tính cân bằng giữa độ chính xác và tốc độ phản hồi trên web."
+              "Luật Bảo vệ môi trường 2020 chia rác sinh hoạt thành ba nhóm và yêu cầu phân loại tại nguồn. Nhưng cầm một cốc giấy dính trà sữa hay một viên pin trên tay, nhiều người không chắc phải bỏ vào đâu. Ở Đà Nẵng, rác còn nằm ngoài đường và bờ biển, người thấy cũng thường không biết báo cho ai.",
+              "Nhóm tôi làm một ứng dụng web cho cả hai việc: chụp ảnh để biết bỏ thùng nào, và gửi ảnh kèm vị trí để báo điểm rác. Tôi là Team Lead, điều phối nhóm, review và tích hợp mô hình với backend và frontend."
             ],
             "en": [
-              "Directed the vision for automated waste segregation to promote source-level recycling, connecting practical sustainability challenges with modern AI vision capabilities.",
-              "Coordinated the engineering team in evaluating vision architectures that achieve a balance between inference accuracy and low-latency API delivery."
+              "Vietnam’s 2020 Law on Environmental Protection splits household waste into three groups and requires sorting at the source. Yet with a milk-tea-stained paper cup or a battery in hand, many people are unsure where it goes. In Da Nang, litter also lies on streets and beaches, and people who see it often do not know whom to tell.",
+              "My team built one web app for both: take a photo to learn which bin to use, and send a photo with a location to report litter. I am the Team Lead, coordinating the team, reviewing, and integrating the model with the backend and frontend."
             ]
           },
           "sourceIds": [
-            "readme",
-            "api",
-            "frontend"
+            "report",
+            "readme"
           ]
         },
         {
           "id": "approach",
           "title": {
-            "vi": "Kiến trúc suy luận & Explainable AI",
-            "en": "Inference Pipeline & Explainable AI"
+            "vi": "Từ một nhãn cho cả ảnh đến từng vật",
+            "en": "From One Label per Image to Each Object"
           },
           "paragraphs": {
             "vi": [
-              "Định hướng xây dựng pipeline suy luận sử dụng backbone MobileNetV3-Large vì mô hình này nhẹ, kết hợp tiền xử lý ảnh và trích xuất độ tin cậy cho từng lớp rác thải.",
-              "Tích hợp thuật toán Grad-CAM gắn trực tiếp hook vào tầng convolution cuối cùng, sinh bản đồ nhiệt trực quan hóa vùng chú ý của mạng nơ-ron và cho phép người xem đối chiếu ảnh gốc, heatmap hoặc overlay."
+              "Bản đầu dùng MobileNetV3, mỗi ảnh ra một nhãn vật liệu. Ảnh thật thường có nhiều vật, và thùng rác phụ thuộc vào loại vật chứ không chỉ vật liệu. Vì vậy nhóm chuyển sang YOLO26n để khoanh từng vật theo chín nhóm.",
+              "Kết quả nhận diện không đi thẳng ra thùng rác. Decision Engine xếp mỗi vật vào một trong bốn trạng thái: chỉ thùng ngay, hỏi thêm một câu, đề nghị chụp lại, hoặc cảnh báo nguy hại. Pin có bộ phân loại riêng vì bỏ nhầm pin gây nguy hiểm cho người thu gom."
             ],
             "en": [
-              "Guided the inference pipeline architecture around a MobileNetV3-Large backbone for lightweight computation, paired with image preprocessing and per-class confidence scoring.",
-              "Integrated Grad-CAM forward-backward hooks into the final convolutional layer, producing heatmaps that allow users to inspect the neural network's visual attention via raw, heatmap, and overlay views."
+              "The first version used MobileNetV3, giving each image one material label. Real photos often hold several objects, and the right bin depends on the kind of object, not only its material. The team therefore moved to YOLO26n, which outlines each object in nine groups.",
+              "A detection does not go straight to a bin. A Decision Engine puts each object into one of four states: name the bin, ask one more question, request another photo, or raise a hazard warning. Batteries have their own classifier because a misplaced battery endangers collection workers."
             ]
           },
           "sourceIds": [
-            "frontend",
-            "api",
-            "gradcam"
+            "report",
+            "detector",
+            "decision",
+            "decisions"
           ]
         },
         {
           "id": "architecture",
           "title": {
-            "vi": "Tổ chức hệ thống & Tích hợp dịch vụ",
-            "en": "System Architecture & Service Integration"
+            "vi": "Kiến trúc hệ thống",
+            "en": "System Architecture"
           },
           "paragraphs": {
             "vi": [
-              "Frontend xây dựng trên nền tảng React và Vite, giao tiếp với backend FastAPI qua RESTful API tiêu chuẩn có xử lý lỗi mạng.",
-              "FastAPI nạp trọng số mô hình vào bộ nhớ trong vòng đời lifespan, kết hợp cơ sở dữ liệu SQLite để lưu trữ lịch sử nhận diện và thu thập phản hồi của người dùng phục vụ tái huấn luyện."
+              "Một laptop làm máy chủ, chạy FastAPI và phục vụ cả giao diện React lẫn API. Điện thoại quét mã QR rồi mở bằng trình duyệt qua mạng nội bộ, không cần cài ứng dụng và không gửi ảnh lên dịch vụ đám mây.",
+              "Ảnh phân loại không được lưu; kết quả chỉ giữ trong bộ nhớ tối đa ba giờ. SQLite chỉ lưu ảnh và tọa độ khi người dùng bấm gửi phản ánh. Quy định từng thành phố tách khỏi mô hình, nên cùng một vật có thể đổi thùng khi chuyển từ Đà Nẵng sang Nagasaki hay Yokkaichi mà không phải chạy lại mô hình."
             ],
             "en": [
-              "The frontend is engineered with React and Vite, and talks to a FastAPI backend through REST endpoints, with network error handling.",
-              "FastAPI preloads PyTorch model weights during application lifespan, backed by SQLite to record classification history and user feedback for later retraining."
+              "A laptop acts as the server, running FastAPI and serving both the React interface and the API. Phones scan a QR code and use the browser over the local network, with nothing to install and no photo sent to a cloud service.",
+              "Classified photos are not stored; results stay in memory for at most three hours. SQLite keeps a photo and coordinates only when the user submits a report. City rules are separate from the model, so the same object can change bins between Da Nang, Nagasaki, and Yokkaichi without running the model again."
             ]
           },
           "sourceIds": [
-            "manifest",
-            "frontend",
+            "report",
             "api",
             "database",
-            "readme"
+            "cities",
+            "manifest"
           ]
         },
         {
           "id": "highlights",
           "title": {
-            "vi": "Điểm nhấn kỹ thuật & Khả năng mở rộng",
-            "en": "Technical Highlights & Scalability"
+            "vi": "Chọn mô hình bằng số đo",
+            "en": "Choosing the Model by Measurement"
           },
           "paragraphs": {
             "vi": [
-              "Hệ thống hỗ trợ xử lý linh hoạt: tải ảnh trực tiếp, nhận diện qua URL và xử lý hàng loạt (batch inference), cho phép xuất dữ liệu lịch sử ra định dạng CSV.",
-              "Thiết kế module detector tích hợp SSDLite320-MobileNetV3 cho bài toán nhận diện và định vị đồng thời nhiều vật thể rác thải trong một khung hình."
+              "Nhóm huấn luyện detector chín lần và chấm trên các tập kiểm thử đã khóa bằng mã băm, kèm khoảng tin cậy 95%. Bản đầu tiên vẫn được chọn: đúng nhóm 11/12 ảnh demo, khoảng 23 ms mỗi ảnh trên CPU. Bản lớn hơn có mAP cao hơn trên hai tập nhưng chỉ đúng 3/12 ảnh demo.",
+              "Trên 182 vật chụp gần, bản được chọn không chỉ sai thùng lần nào, nhưng cũng chỉ chỉ đúng thùng cho 98 vật. Số còn lại được đề nghị chụp lại hoặc bị bỏ sót. Bộ lọc pin đạt precision 0,998 và recall 0,981 trên tập kiểm thử phát triển."
             ],
             "en": [
-              "Supports versatile ingestion modes: single file upload, image URL fetching, and batch processing, complete with structured CSV export for historical logging.",
-              "Modular detector architecture incorporates SSDLite320-MobileNetV3 to enable multi-object detection and bounding-box localization within complex scenes."
+              "The team trained the detector nine times and scored it on test sets locked by hash, with 95% confidence intervals. The first version was kept: it got 11 of 12 demo photos right at about 23 ms per image on a CPU. A larger model scored higher mAP on two sets but got only 3 of 12 demo photos right.",
+              "Across 182 close-up objects the chosen model never named a wrong bin, but it named the right one for only 98. The rest were sent back for another photo or missed. The battery filter reached 0.998 precision and 0.981 recall on the development test set."
             ]
           },
           "sourceIds": [
-            "api",
-            "database",
-            "detector"
+            "report",
+            "training",
+            "decisions"
           ]
         },
         {
           "id": "challenges",
           "title": {
-            "vi": "Thách thức kỹ thuật & Định hướng tương lai",
-            "en": "Technical Constraints & Future Roadmap"
+            "vi": "Giới hạn & Hướng tiếp theo",
+            "en": "Limits & Next Steps"
           },
           "paragraphs": {
             "vi": [
-              "Thách thức cốt lõi nằm ở việc duy trì độ chính xác khi ảnh chụp thực tế bị ảnh hưởng bởi góc độ, điều kiện ánh sáng và độ biến dạng của vật thể rác thải sinh hoạt.",
-              "Hướng nghiên cứu tiếp theo của nhóm tập trung vào việc làm giàu tập dữ liệu thực tế tại các điểm thu gom rác và khảo sát các mô hình thị giác máy tính chuyên biệt hơn cho tác vụ phân loại đa vật thể."
+              "Mô hình nhận tốt vật chụp gần nhưng rất kém với rác nhỏ ở lề đường: chỉ tìm thấy khoảng 19% số vật. Tập kiểm thử chụp gần mới có chai và lon, chưa có ảnh nào chụp tại Đà Nẵng. Phản ánh điểm rác được lưu cho đơn vị xử lý xem, chưa tự gửi sang hệ thống của thành phố.",
+              "Việc tiếp theo là chụp và gắn nhãn vài trăm ảnh ở Đà Nẵng, khóa làm tập kiểm thử rồi mới huấn luyện lại. Sau đó là thử chạy mô hình ngay trên điện thoại."
             ],
             "en": [
-              "A primary engineering hurdle is maintaining robust generalization across challenging real-world conditions including variable lighting, complex backgrounds, and deformed waste packaging.",
-              "Future research directions focus on enriching real-world datasets across municipal collection sites and surveying specialized vision models for multi-object waste recognition."
+              "The model handles close-up objects well but is very weak on small roadside litter, finding only about 19% of objects. The close-up test set holds only bottles and cans, and no test photo was taken in Da Nang. Litter reports are stored for cleanup units to view and are not yet sent to the city’s own system.",
+              "The next step is to photograph and label a few hundred images in Da Nang, lock them as a test set, and only then retrain. After that comes trying the model directly on phones."
             ]
           },
           "sourceIds": [
-            "api",
-            "readme",
-            "frontend"
+            "report"
           ]
         }
       ],
       "pending": {
         "vi": [
-          "Kế hoạch khảo sát các mô hình thị giác máy tính chuyên biệt và mở rộng tập dữ liệu thực tế tại các điểm thu gom rác."
+          "Thu thập ảnh tại Đà Nẵng làm tập kiểm thử trước khi huấn luyện lại."
         ],
         "en": [
-          "Planned evaluation of specialized computer vision models and expanding real-world datasets across collection sites."
+          "Collect Da Nang photos as a test set before retraining."
         ]
       }
     },
     "translations": {
       "vi": {
         "category": "TRÍ TUỆ NHÂN TẠO",
-        "summary": "Hệ thống phân loại rác thải tự động sử dụng Computer Vision: React frontend, FastAPI backend, mô hình PyTorch và bản đồ giải thích Grad-CAM.",
+        "summary": "Ứng dụng web chụp ảnh để biết rác bỏ thùng nào theo quy định ở Đà Nẵng, và gửi ảnh kèm vị trí để báo điểm rác.",
         "description": [
-          "Hệ thống ứng dụng Computer Vision giúp người dùng phân loại rác thải sinh hoạt nhanh chóng qua hình ảnh, cung cấp hướng dẫn xử lý và tái chế phù hợp. Dự án kết hợp mô hình học sâu gọn nhẹ với giao diện web.",
-          "Kỹ thuật Explainable AI (Grad-CAM) tạo bản đồ nhiệt cho thấy vùng ảnh nào ảnh hưởng nhiều nhất đến kết quả phân loại, để người dùng tự đánh giá."
+          "Người dùng chụp ảnh bằng điện thoại. YOLO26n khoanh từng vật, sau đó ứng dụng chỉ thùng, hỏi lại khi chưa chắc hoặc cảnh báo nếu nghi là pin. Gặp rác ngoài đường, người dùng gửi luôn ảnh và vị trí cho đơn vị xử lý.",
+          "Đây là đồ án chuyên ngành, tiếp nối dự án AI Waste Classification trước đó. Dự án ghi lại cả những lần huấn luyện không tốt hơn và những điều số liệu chưa chứng minh được."
         ]
       },
       "en": {
         "category": "ARTIFICIAL INTELLIGENCE",
-        "summary": "Automated waste classification system using Computer Vision: React frontend, FastAPI backend, PyTorch models, and Grad-CAM explainability maps.",
+        "summary": "A web app that reads a photo to say which bin an item belongs in under Da Nang’s rules, and sends a photo with a location to report litter.",
         "description": [
-          "An automated Computer Vision application designed to assist users in categorizing municipal solid waste through imagery, delivering contextual handling and recycling guidance. Bridges an efficient deep learning model with an accessible web application.",
-          "An Explainable AI technique, Grad-CAM, renders heatmaps of the image regions that most influenced a classification, so users can judge the result for themselves."
+          "Users take a photo on their phone. YOLO26n outlines each object, then the app names the bin, asks when unsure, or warns if it suspects a battery. For litter outdoors, users can send the photo and location to a cleanup unit.",
+          "This is a university specialisation project that continues the earlier AI Waste Classification work. It also records training runs that did not improve results and what the numbers do not prove."
         ]
       }
     }
