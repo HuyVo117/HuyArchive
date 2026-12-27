@@ -9,9 +9,7 @@ export async function generateMetadata({ params }: LocalePageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const ui = getProjectUI(locale);
-  const metadata = pageMetadata(locale, "projects", ui.projects, ui.intro, true);
-  if (metadata.openGraph) metadata.openGraph = { ...metadata.openGraph, images: [] };
-  return metadata;
+  return pageMetadata(locale, "projects", ui.projects, ui.intro, true);
 }
 export default async function Page({ params }: LocalePageProps) {
   const { locale } = await params;

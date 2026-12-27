@@ -1,12 +1,3 @@
 {
-  "cleanUrls": false,
-  "trailingSlash": false,
-  "redirects": [
-    { "source": "/", "destination": "/vi", "type": 307 },
-    { "source": "/about", "destination": "/vi/about", "type": 307 },
-    { "source": "/skills", "destination": "/vi/skills", "type": 307 },
-    { "source": "/timeline", "destination": "/vi/timeline", "type": 307 },
-    { "source": "/contact", "destination": "/vi/contact", "type": 307 },
-    { "source": "/projects", "destination": "/vi/projects", "type": 307 }
-  ]
+  "trailingSlash": true
 }

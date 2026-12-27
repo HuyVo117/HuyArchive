@@ -1,8 +1,10 @@
 import type { Article } from "./types.ts";
 import type { Locale } from "../lib/i18n.ts";
+import { mergeQueue } from "./articles/merge-queue.ts";
+import { nextAlarm } from "./articles/next-alarm.ts";
 
 // Add real, reviewed writing/experiments here. Drafts never create public pages.
-export const blog: readonly Article[] = [];
+export const blog: readonly Article[] = [nextAlarm, mergeQueue];
 export const lab: readonly Article[] = [];
 
 export function getPublishedArticles(entries: readonly Article[], locale: Locale) {

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { projects, getCaseStudyProject, getVisibleProjects } from "../src/content/projects.ts";
 import { parseProjects, ProjectSchemaError } from "../src/content/project-schema.ts";
 import { filterProjects } from "../src/lib/project-filters.ts";
+import { blog, getPublishedArticle } from "../src/content/articles.ts";
 import { localizedPath, switchLocalePath } from "../src/lib/i18n.ts";
 
 const copy = () => structuredClone(projects);
@@ -12,7 +13,8 @@ test("all public project records pass runtime schema and source validation", () 
     assert.equal(project.snapshot.visibility, "public");
     assert.ok(project.sources.some((source) => source.kind === "code"));
     assert.equal(project.caseStudy.sections.length, 5);
-    assert.equal(project.demoUrl, undefined);
+    const demo = project.demoPath?.match(/^blog\/([^#]+)#demo$/);
+    if (project.demoPath) for (const locale of ["vi", "en"] as const) assert.ok(getPublishedArticle(blog, locale, demo![1]!)!.translations[locale]!.paragraphs.some((block) => typeof block === "object" && "demo" in block));
   }
 });
 test("schema rejects missing EN, duplicate IDs/slugs/orders, and invalid enums", () => {
@@ -25,7 +27,7 @@ test("schema rejects missing EN, duplicate IDs/slugs/orders, and invalid enums",
   ]) { const data = copy(); change(data); assert.throws(() => parseProjects(data), ProjectSchemaError); }
 });
 test("schema rejects unsafe links, non-public snapshots and mismatched repository owners", () => {
-  for (const patch of [{ demoUrl: "javascript:alert(1)" }, { githubUrl: "https://user:password@github.com/HuyVo117/Alarm-Clock-" }]) {
+  for (const patch of [{ demoPath: "javascript:alert(1)" }, { demoPath: "//evil.example" }, { githubUrl: "https://user:password@github.com/HuyVo117/Alarm-Clock-" }]) {
     const data = copy(); Object.assign(data[0], patch); assert.throws(() => parseProjects(data), ProjectSchemaError);
   }
   const privateData = copy(); Object.assign(privateData[0].snapshot, { visibility: "private" }); assert.throws(() => parseProjects(privateData), ProjectSchemaError);
@@ -67,4 +69,11 @@ test("draft projects and pending case studies cannot resolve to public detail ro
   assert.equal(getCaseStudyProject(data[0].slug, data), undefined);
   assert.equal(getCaseStudyProject(data[1].slug, data), undefined);
   assert.deepEqual(getVisibleProjects([...data].reverse()).map((project) => project.displayOrder), [2, 3, 4]);
+});
+
+test("case study chapters never repeat a paragraph within a language", () => {
+  for (const project of projects) for (const locale of ["vi", "en"] as const) {
+    const paragraphs = project.caseStudy.sections.flatMap((section) => section.paragraphs[locale]);
+    assert.equal(new Set(paragraphs).size, paragraphs.length, `${project.slug}/${locale}`);
+  }
 });

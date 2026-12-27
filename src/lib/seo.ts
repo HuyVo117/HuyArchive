@@ -20,7 +20,7 @@ export function pageMetadata(locale: Locale, path: string, title: string, descri
     ...(origin && url ? {
       metadataBase: new URL(origin),
       alternates: { canonical: url, languages: { ...Object.fromEntries(availableLocales.map((target) => [target, origin + localizedPath(target, path)])), "x-default": origin + localizedPath(availableLocales.includes("vi") ? "vi" : availableLocales[0], path) } },
-      openGraph: { title: `${profile.name} — ${title}`, description, type: "website", locale: locale === "vi" ? "vi_VN" : "en_US", url, images: [{ url: profile.portrait, alt: profile.name, width: 586, height: 879 }] },
+      openGraph: { title: `${profile.name} — ${title}`, description, type: "website", locale: locale === "vi" ? "vi_VN" : "en_US", url, images: [{ url: "/images/share-card.png", alt: "Võ Nhật Huy — HUY // ARCHIVE", width: 1200, height: 630 }] },
     } : {}),
   };
 }

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { isLocale } from "./i18n";
 import { pageMetadata } from "./seo";
 import { sectionContent, type SectionKey } from "@/content/sections";
+import { blog, lab, getPublishedArticles } from "@/content/articles";
 import { SectionPage } from "@/components/SectionPage";
 
 export type LocalePageProps = { params: Promise<{ locale: string }> };
@@ -19,7 +20,8 @@ export function createSectionMetadata(section: SectionKey) {
     const { locale } = await params;
     if (!isLocale(locale)) notFound();
     const content = sectionContent[section][locale];
-    // M1 route shells are noindex until their full content is reviewed.
-    return pageMetadata(locale, section, content.title, content.description);
+    // Route shells stay noindex; Journal and Lab open up once they hold a published entry.
+    const entries = section === "blog" ? blog : section === "lab" ? lab : [];
+    return pageMetadata(locale, section, content.title, content.description, getPublishedArticles(entries, locale).length > 0);
   };
 }

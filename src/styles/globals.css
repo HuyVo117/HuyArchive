@@ -73,7 +73,13 @@ section, [id] { scroll-margin-top: 7rem; }
 .article-summary { color: var(--muted); font-size: 1.25rem; }
 .article-index { list-style: none; padding: 0; }
 .article-index li { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
-.article-index a { display: block; min-height: 2.75rem; text-decoration: underline; font-size: 1.5rem; }
+.article-index li:last-child { border-bottom: 0; }
+.article-index h2, .article-index h3 { font: 500 1.375rem/2rem var(--font-body); margin: 0 0 .5rem; }
+.article-index a { display: block; min-height: 2.75rem; text-decoration: underline; text-underline-offset: .25em; }
+.reading-page h2 { font: 500 1.75rem/2.375rem var(--font-display); margin-top: 3rem; }
+.reading-page pre { margin-top: 1.5rem; padding: 1.25rem; background: var(--raised); border-left: 2px solid var(--red); font: .875rem/1.5rem var(--font-system); white-space: pre-wrap; overflow-wrap: anywhere; }
+.article-sources { margin-top: 1rem; padding: 0; list-style: none; font-size: .875rem; }
+.article-sources a { display: inline-block; min-height: 2.75rem; padding: .625rem 0; text-decoration: underline; overflow-wrap: anywhere; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .button, .text-link span { transition: transform var(--duration-fast) var(--ease-out); }
