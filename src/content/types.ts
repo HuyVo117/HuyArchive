@@ -6,7 +6,9 @@ export type PublicationStatus = "draft" | "published";
 export type { Project, ProjectImage, ProjectCategory, CaseStudySection } from "./project-types.ts";
 
 /** A plain string is a paragraph. */
-export type ArticleBlock = string | { heading: string } | { code: string };
+export type ArticleBlock = string | { heading: string } | { code: string } | { demo: DemoLabels };
+
+export interface DemoLabels { title: string; help: string; score: string; next: string; over: string; restart: string; note: string; nojs: string }
 
 export interface Article {
   slug: string;

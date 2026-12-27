@@ -36,6 +36,13 @@ export const mergeQueue: Article = {
       publishedAt: "2026-12-24",
       paragraphs: [
         "Luật của Merge Ball ngắn gọn: hai quả bóng cùng cấp chạm nhau thì biến thành một quả lớn hơn. Cách viết đầu tiên người ta nghĩ tới là xóa hai quả cũ và tạo quả mới ngay trong hàm báo va chạm. Với Forge2D thì không nên làm vậy.",
+        { demo: {
+          title: "Chơi thử ngay tại đây",
+          help: "Di chuột hoặc kéo ngón tay để ngắm, thả ra để bóng rơi. Dùng bàn phím: chọn khung chơi, bấm mũi tên trái hoặc phải rồi bấm phím cách.",
+          score: "Điểm", next: "Cấp kế tiếp", over: "Hết lượt: có bóng nằm trên vạch đỏ quá 2 giây.", restart: "Chơi lại",
+          note: "Đây là bản viết lại bằng TypeScript cho trang web này. Kích thước bóng, cách tính điểm và luật thua lấy từ mã gốc; phần vật lý đã được đơn giản hóa, bóng không xoay và không nảy. Ứng dụng gốc chạy bằng Flutter và Forge2D.",
+          nojs: "Bản chơi thử cần JavaScript. Phần còn lại của bài vẫn đọc được bình thường.",
+        } },
         { heading: "Không đổi thế giới khi nó đang tính" },
         "Forge2D gọi beginContact trong lúc đang tính một bước vật lý. Ở thời điểm đó thế giới bị khóa, không được tạo hay hủy vật thể. Vì vậy hàm va chạm chỉ ghi lại rằng cặp bóng này cần hợp nhất.",
         { code: contact },
@@ -57,6 +64,13 @@ export const mergeQueue: Article = {
       publishedAt: "2026-12-24",
       paragraphs: [
         "The rule of Merge Ball is short: when two balls of the same level touch, they become one larger ball. The first idea is to delete both balls and create the new one inside the collision callback. With Forge2D, that is a bad place to do it.",
+        { demo: {
+          title: "Play it right here",
+          help: "Move the mouse or drag a finger to aim, then release to drop the ball. On a keyboard, focus the board, press the left or right arrow, then the space bar.",
+          score: "Score", next: "Next level", over: "Game over: a ball stayed above the red line for 2 seconds.", restart: "Restart",
+          note: "This is a TypeScript rewrite made for this site. Ball sizes, scoring and the losing rule come from the original code; the physics is simplified, so balls do not spin or bounce. The original app runs on Flutter and Forge2D.",
+          nojs: "The playable version needs JavaScript. The rest of the article reads fine without it.",
+        } },
         { heading: "Do not change the world while it is computing" },
         "Forge2D calls beginContact while it is computing a physics step. The world is locked at that point, and bodies cannot be created or destroyed. The callback therefore only records that this pair needs to merge.",
         { code: contact },

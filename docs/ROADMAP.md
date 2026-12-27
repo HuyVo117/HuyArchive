@@ -38,6 +38,7 @@ Hoàn thành khi web chạy bản mới, mọi URL trong sitemap đều trả 20
 
 - [x] Workflow `ci.yml` chạy lint, typecheck, test và build trên mỗi pull request. Chỉ chạy được sau khi mở khóa thanh toán GitHub.
 - [ ] Quyết định bỏ hay giữ workflow GitHub Pages.
-- [ ] Bản chơi thử Merge Ball trên web, nếu bản build Flutter web chạy mượt.
+- [x] Bản chơi thử Merge Ball trong bài `blog/merge-queue`: viết lại bằng TypeScript, luật lấy từ mã gốc, vật lý đơn giản hóa và có ghi rõ trên trang.
+- [ ] Thay bằng bản build Flutter web của ứng dụng gốc, nếu build chạy mượt.
 
 Không đưa vào kế hoạch: CMS, đăng nhập, database, form gửi liên hệ. Site tĩnh chưa cần chúng, và mỗi thứ đều thêm chi phí bảo trì.

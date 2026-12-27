@@ -618,6 +618,7 @@ export const projectRecords = [
       }
     },
     "githubUrl": "https://github.com/HuyVo117/MergeBallGame",
+    "demoPath": "blog/merge-queue#demo",
     "snapshot": {
       "commit": "2b15d264a878945d532571cc1fd279771a4c8e47",
       "reviewedAt": "2026-11-13",
